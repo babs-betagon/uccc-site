@@ -7,14 +7,16 @@ import { getResources } from "@/lib/content";
 const resources = await getResources();
 const kinds = [...new Set(resources.map((r) => r.data.kind))];
 ---
-<Base title="Resources & Downloads" description="Bye-laws, forms, circulars and notices of the Utkal Cine Chamber of Commerce.">
-  <PageHeader eyebrow="Downloads" title="Resources" description="Bye-laws, application forms, circulars and official notices." />
+<Base title="Bye-Laws & Documents" description="Bye-Laws, Section guidelines, application forms and annual reports of the Utkal Cine Chamber of Commerce.">
+  <PageHeader eyebrow="Documents" title="Bye-Laws & documents" description="The Chamber's governing documents, Section guidelines, application forms and annual reports. For circulars and election notices, see Notices." />
   <section class="mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-28">
     {resources.length ? kinds.map((k, i) => (
       <div class:list={[i > 0 && "mt-16"]}>
         <h2 class="text-2xl">{k}</h2>
         <div class="mt-6 grid gap-3">{resources.filter((r) => r.data.kind === k).map((r) => <ResourceRow resource={r} />)}</div>
       </div>
-    )) : <EmptyState title="Documents coming soon" description="The bye-laws, forms and circulars will be available to download here." />}
+    )) : <EmptyState title="Documents coming soon" description="The U.C.C.C. Bye-Laws, the O.F.P.A. and O.F.D.S. Guidelines and the application forms will be available to download here. Until then, copies are available at the Chamber office.">
+        <a href="/notices" class="btn btn-ghost mt-8">View notices</a>
+      </EmptyState>}
   </section>
 </Base>

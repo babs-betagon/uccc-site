@@ -4,16 +4,82 @@ import PageHeader from "@/components/PageHeader.astro";
 import PersonCard from "@/components/PersonCard.astro";
 import EmptyState from "@/components/EmptyState.astro";
 import { getPeople } from "@/lib/content";
-const people = await getPeople("office-bearer");
+
+const bodies = [
+  { id: "uccc", label: "U.C.C.C.", name: "Utkal Cine Chamber of Commerce" },
+  { id: "ofpa", label: "O.F.P.A.", name: "Odisha Film Producers' Association" },
+  { id: "ofds", label: "O.F.D.S.", name: "Odisha Film Distributors' Syndicate" },
+] as const;
+const data = await Promise.all(
+  bodies.map(async (b) => ({
+    ...b,
+    bearers: await getPeople(b.id, "office-bearer"),
+    executive: [...(await getPeople(b.id, "executive")), ...(await getPeople(b.id, "co-opted"))],
+  })),
+);
+const committees = [
+  ["Executive Committee", "The principal governing body. It is drawn from the office bearers of U.C.C.C., O.F.P.A. and O.F.D.S., with members from affiliated associations nominated or co-opted for their expertise. It meets when the President or Secretary convenes it."],
+  ["Special Executive Committee", "Formed to develop the film industry. It brings together 5 office bearers each from U.C.C.C., O.F.P.A. and O.F.D.S., 2 from each affiliated association, and up to 2 expert nominees of the President. It meets at least twice a year."],
+  ["Election Committee", "Three office bearers of O.F.D.S. and O.F.P.A., with the Secretary of either acting as Chief Election Officer. An observer appointed by the Special Executive Committee may monitor the process."],
+  ["Grievance Committee", "Up to five General Members who are not on the Executive Committee. It hears grievances as part of the Chamber's internal remedies before arbitration or appeal."],
+];
 ---
-<Base title="Office Bearers" description="The elected office bearers of the Utkal Cine Chamber of Commerce.">
-  <PageHeader eyebrow="Governance" title="Office Bearers" description="The elected leadership responsible for the Chamber's direction, finances and representation." />
-  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-    {people.length ? (
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{people.map((p) => <PersonCard person={p} large />)}</div>
-    ) : (
-      <EmptyState title="Office bearers will be announced shortly" description="Details of the current elected office bearers will be published here." />
-    )}
-    <p class="mt-12 text-sm text-muted">See also the <a href="/committee" class="text-gold underline underline-offset-2">Executive Committee</a>.</p>
+<Base title="Leadership & Committees" description="Office bearers and committees of the Utkal Cine Chamber of Commerce and its Producers' and Distributors' Sections.">
+  <PageHeader eyebrow="Governance" title="Leadership & committees" description="Each body is led by five office bearers (a President, Vice-President, Secretary, Joint Secretary and Treasurer), elected every two years and serving in an honorary capacity." />
+
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+    <div role="tablist" aria-label="Choose a body" class="flex flex-wrap gap-2 border-b border-line">
+      {data.map((b, i) => (
+        <button role="tab" type="button" id={`tab-${b.id}`} aria-controls={`panel-${b.id}`} aria-selected={i === 0 ? "true" : "false"} class="-mb-px border-b-2 border-transparent px-5 py-3 text-xs tracking-[0.16em] text-muted uppercase aria-selected:border-gold aria-selected:text-gold">{b.label}</button>
+      ))}
+    </div>
+    {data.map((b, i) => (
+      <div role="tabpanel" id={`panel-${b.id}`} aria-labelledby={`tab-${b.id}`} hidden={i !== 0} class="pt-12">
+        <h2 class="text-3xl md:text-4xl">{b.name}</h2>
+        <p class="eyebrow mt-8">Office Bearers</p>
+        {b.bearers.length ? (
+          <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">{b.bearers.map((p) => <PersonCard person={p} large />)}</div>
+        ) : (
+          <div class="mt-6"><EmptyState title="To be announced" description={`The current office bearers of ${b.label} will be listed here.`} /></div>
+        )}
+        {b.executive.length > 0 && (
+          <>
+            <p class="eyebrow mt-16">Executive Committee</p>
+            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">{b.executive.map((p) => <PersonCard person={p} />)}</div>
+          </>
+        )}
+      </div>
+    ))}
+  </section>
+
+  <section id="committees" class="scroll-mt-24 border-t border-line bg-surface/40">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+      <p class="eyebrow">How decisions are made</p>
+      <h2 class="mt-4 text-3xl md:text-4xl">Committees of the Chamber</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        {committees.map(([t, c]) => (
+          <div class="card p-7" data-reveal>
+            <h3 class="text-2xl">{t}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{c}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-muted">The General Body is made up of all U.C.C.C. Members and the office bearers of affiliated associations, and meets once a year. It ratifies policy decisions, hears appeals against Executive Committee decisions and approves amendments to the Bye-Laws by a two-thirds majority.</p>
+    </div>
   </section>
 </Base>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const select = (t: HTMLButtonElement) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on));
+      document.getElementById(x.getAttribute("aria-controls")!)!.hidden = !on;
+    });
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => select(t)));
+  const hash = location.hash.replace("#", "");
+  const fromHash = tabs.find((t) => t.id === `tab-${hash}`);
+  if (fromHash) select(fromHash);
+</script>

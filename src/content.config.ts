@@ -14,8 +14,10 @@ const people = defineCollection({
     z.object({
       name: z.string(),
       designation: z.string(),
-      /** office-bearer → Leadership page; executive/advisor → Committee page */
-      group: z.enum(["office-bearer", "executive", "advisor"]),
+      /** Which body: uccc (apex), ofpa (producers), ofds (distributors) */
+      body: z.enum(["uccc", "ofpa", "ofds"]).default("uccc"),
+      /** office-bearer = President/VP/Secretary/Jt. Secretary/Treasurer; executive = Executive Committee; co-opted = co-opted/nominated members */
+      group: z.enum(["office-bearer", "executive", "co-opted"]),
       order: z.number().default(99),
       photo: image().optional(),
       affiliation: z.string().optional(),
@@ -26,7 +28,10 @@ const people = defineCollection({
 const membership = defineCollection({
   loader: file("src/content/membership.json"),
   schema: z.object({
+    /** uccc | ofpa | ofds */
+    body: z.enum(["uccc", "ofpa", "ofds"]),
     name: z.string(),
+    voting: z.boolean().optional(),
     summary: z.string(),
     eligibility: z.string().optional(),
     /** Shown as written, e.g. "₹5,000 admission + ₹2,000 / year". Omit to hide. */
@@ -74,6 +79,8 @@ const news = defineCollection({
       title: z.string(),
       date: z.coerce.date(),
       summary: z.string(),
+      /** News shows on /news; Circular, Election and Notice also show on /notices */
+      category: z.enum(["News", "Circular", "Election", "Notice"]).default("News"),
       cover: image().optional(),
       draft: z.boolean().default(false),
     }),

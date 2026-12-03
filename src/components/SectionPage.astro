@@ -1,0 +1,44 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import PersonCard from "@/components/PersonCard.astro";
+import { getMembershipCategories, getPeople } from "@/lib/content";
+
+interface Props { body: "ofpa" | "ofds"; title: string; eyebrow: string; description: string; source: string }
+const { body, title, eyebrow, description, source } = Astro.props;
+const [types, bearers] = await Promise.all([getMembershipCategories(body), getPeople(body, "office-bearer")]);
+---
+<Base title={title} description={description}>
+  <PageHeader eyebrow={eyebrow} title={title} description={description} />
+
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+    <p class="eyebrow">Membership</p>
+    <h2 class="mt-4 text-3xl md:text-4xl">Types of membership</h2>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {types.map((t) => (
+        <article class="card p-7" data-reveal>
+          <h3 class="text-2xl">{t.data.name}</h3>
+          {t.data.voting !== undefined && <p class:list={["eyebrow mt-3", !t.data.voting && "!text-muted"]}>{t.data.voting ? "Voting rights" : "No voting rights"}</p>}
+          <p class="mt-4 text-sm leading-relaxed text-muted">{t.data.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="prose-cine mx-auto max-w-4xl px-5 py-20 md:px-8 md:py-24">
+      <slot />
+      <p class="!mt-14 border-t border-line pt-6 text-xs text-muted/70">Source: {source}. In case of any difference, the official document prevails.</p>
+    </div>
+  </section>
+
+  {bearers.length > 0 && (
+    <section class="border-t border-line">
+      <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+        <p class="eyebrow">Office Bearers</p>
+        <h2 class="mt-4 text-3xl md:text-4xl">{eyebrow} leadership</h2>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">{bearers.map((p) => <PersonCard person={p} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

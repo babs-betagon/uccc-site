@@ -7,12 +7,12 @@ import EventCard from "@/components/EventCard.astro";
 import NewsCard from "@/components/NewsCard.astro";
 import ResourceRow from "@/components/ResourceRow.astro";
 import { site } from "@/data/site";
-import { getEvents, getGallery, getMembershipCategories, getNews, getPeople, getResources } from "@/lib/content";
+import { sections, keyDates } from "@/data/federation";
+import { getEvents, getGallery, getNews, getPeople, getResources } from "@/lib/content";
 import hero from "@/assets/hero-cinema.jpg";
 
-const [bearers, categories, events, news, gallery, resources] = await Promise.all([
-  getPeople("office-bearer"),
-  getMembershipCategories(),
+const [bearers, events, news, gallery, resources] = await Promise.all([
+  getPeople("uccc", "office-bearer"),
   getEvents(),
   getNews(),
   getGallery(),
@@ -21,10 +21,16 @@ const [bearers, categories, events, news, gallery, resources] = await Promise.al
 const stats = site.stats.filter((s) => s.value);
 const eventsPreview = (events.upcoming.length ? events.upcoming : events.past).slice(0, 3);
 
+const services = [
+  { t: "Title Registration", c: "Register film, telefilm and web series titles in any language.", href: "/services/title-registration" },
+  { t: "Picture Registration", c: "Distributors secure exclusive territorial rights before release.", href: "/services/picture-registration" },
+  { t: "Disputes & Dues", c: "Fair, fast settlement of trade disputes and recovery of dues, without going to court.", href: "/services/disputes" },
+  { t: "Anti-Piracy & IP", c: "Copyright guidance, takedowns and action against unauthorised screenings.", href: "/services/anti-piracy" },
+];
 const pillars = [
-  ["Advocacy", "Representing the Odia film trade before government, regulators and national industry bodies."],
-  ["Standards", "Title registration, arbitration and fair-practice frameworks across production, distribution and exhibition."],
-  ["Community", "Screenings, events and professional networks that connect the industry across Odisha."],
+  ["Advocacy", "Representing Odia cinema before the State and Central governments, CBFC, NFDC and OTT platforms."],
+  ["Standards", "Title registration, arbitration and fair-practice rules across production, distribution and exhibition."],
+  ["Community", "Awards, festivals, workshops and seminars that build the industry's talent and recognition."],
 ];
 ---
 
@@ -46,11 +52,11 @@ const pillars = [
       <p class="eyebrow">{site.name}</p>
       <h1 class="mt-6 max-w-4xl text-[2.6rem] leading-[1.04] md:text-7xl">The Home of Odisha's <em class="text-gold-light">Film Industry</em></h1>
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-fg/75 md:text-lg">
-        Uniting producers, distributors, exhibitors, technicians and artists under one chamber — protecting the craft, the trade and the future of Odia cinema.
+        The apex body federating Odisha's producers, distributors and 19 associations of artists, technicians and crafts, protecting the trade and the future of Odia cinema.
       </p>
       <div class="mt-10 flex flex-wrap gap-3">
-        <a href="/membership" class="btn btn-gold">Become a Member</a>
-        <a href="/about" class="btn btn-ghost">About the Chamber</a>
+        <a href="/services/title-registration" class="btn btn-gold">Register a Title</a>
+        <a href="/membership" class="btn btn-ghost">Become a Member</a>
       </div>
     </div>
   </section>
@@ -75,7 +81,7 @@ const pillars = [
     <SectionHeader
       eyebrow="The Chamber"
       title="One industry, one voice"
-      description="The Utkal Cine Chamber of Commerce is a non-profit body that represents the collective interests of Odisha's film trade — from production and distribution to exhibition and the allied crafts."
+      description="The Utkal Cine Chamber of Commerce is a non-profit society, registered in Cuttack, that represents the collective interests of Odisha's film trade, from production and distribution to the allied crafts."
       href="/about"
       cta="Our mandate"
       stack
@@ -105,28 +111,58 @@ const pillars = [
     )
   }
 
-  <!-- Membership -->
+  <!-- Services -->
   <section class="border-t border-line bg-surface/40">
     <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-      <SectionHeader eyebrow="Membership" title="A place for every role in cinema" description="Membership is open to every part of the Odia film ecosystem. Choose the category that matches your work." href="/membership" cta="Categories & how to join" />
+      <SectionHeader eyebrow="Services" title="What the Chamber does for members" description="Practical protection for the people who make, distribute and screen Odia films." href="/membership" cta="Become a member" />
       <ul class="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-        {
-          categories.map((c) => (
-            <li class="bg-ink p-7 transition-colors hover:bg-surface" data-reveal>
-              <a href={`/membership#${c.id}`} class="group block">
-                <p class="font-display text-2xl transition-colors group-hover:text-gold">{c.data.name}</p>
-                <p class="mt-3 text-sm leading-relaxed text-muted">{c.data.summary}</p>
-              </a>
-            </li>
-          ))
-        }
-        <li class="flex items-center bg-gold/10 p-7" data-reveal>
-          <a href="/membership#apply" class="group block">
-            <p class="eyebrow">Ready to join?</p>
-            <p class="mt-3 font-display text-2xl text-gold-light">See how to apply →</p>
-          </a>
-        </li>
+        {services.map((v) => (
+          <li class="bg-ink transition-colors hover:bg-surface" data-reveal>
+            <a href={v.href} class="group block h-full p-7">
+              <p class="font-display text-2xl transition-colors group-hover:text-gold">{v.t}</p>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{v.c}</p>
+              <span class="mt-5 block text-xs tracking-[0.16em] text-gold uppercase">Learn more →</span>
+            </a>
+          </li>
+        ))}
       </ul>
+    </div>
+  </section>
+
+  <!-- Federation -->
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <SectionHeader eyebrow="The Federation" title="Two sections. Nineteen associations. One chamber." href="/federation" cta="See the federation" />
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        {sections.map((x) => {
+          const Tag = x.href ? "a" : "div";
+          return (
+            <Tag href={x.href} class:list={["card p-8", x.href && "card-hover group"]} data-reveal>
+              <p class="eyebrow">{x.role}</p>
+              <p class="mt-5 font-display text-4xl text-gold-light">{x.short}</p>
+              <p class="mt-2 text-sm text-fg/85">{x.name}</p>
+            </Tag>
+          );
+        })}
+      </div>
+      <p class="mt-10 max-w-4xl text-sm leading-relaxed text-muted" data-reveal>
+        Plus 19 affiliated associations, including technicians and workers, directors, cine artists, cinematographers, writers, music directors and lyricists, singers, editors and more.
+      </p>
+    </div>
+  </section>
+
+  <!-- Key dates -->
+  <section class="border-t border-line bg-surface/40">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:px-8 md:py-28 lg:grid-cols-[1fr_1.4fr]">
+      <SectionHeader eyebrow="For members" title="Key dates" description="Don't lose your membership rights or your vote." href="/notices" cta="All notices" stack />
+      <ol class="divide-y divide-line border-y border-line">
+        {keyDates.slice(0, 3).map((d) => (
+          <li class="py-5" data-reveal>
+            <p class="font-display text-xl text-gold-light">{d.when}</p>
+            <p class="mt-1 text-sm text-fg/80">{d.what}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -191,7 +227,7 @@ const pillars = [
         <h2 class="mt-4 max-w-2xl text-4xl leading-tight md:text-5xl">Be part of Odisha's cinematic future</h2>
       </div>
       <div class="flex flex-wrap gap-3" data-reveal>
-        <a href="/membership#apply" class="btn btn-gold">Apply for membership</a>
+        <a href="/membership" class="btn btn-gold">Apply for membership</a>
         <a href="/contact" class="btn btn-ghost">Contact the office</a>
       </div>
     </div>

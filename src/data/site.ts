@@ -10,22 +10,22 @@ export const site = {
   url: "https://uccc.in",
   tagline: "The Home of Odisha's Film Industry",
   description:
-    "The non-profit chamber uniting Odisha's producers, distributors, exhibitors, technicians and artists. Membership, events, news and the industry directory.",
+    "The apex body of Odisha's film industry — federating the Odisha Film Producers' Association, the Odisha Film Distributors' Syndicate and 19 affiliated associations. Title registration, membership, dispute resolution and notices.",
 
   /** Legal / registration details shown in the footer and About page. */
   registration: {
-    type: "", // e.g. "Registered under the Societies Registration Act, 1860"
+    type: "Registered under the Societies Registration Act, 1860",
     number: "", // e.g. "Regd. No. XXXX/2004"
     established: "", // e.g. "1985"
   },
 
   contact: {
-    address: "", // multi-line allowed: use \n
+    address: "27, Biswal Bagicha, Tala Telenga Bazaar\nCuttack – 753009, Odisha", // multi-line allowed: use \n
     phone: "", // e.g. "+91 98XXX XXXXX"
     whatsapp: "", // digits only with country code, e.g. "9198XXXXXXXX"
     email: "", // e.g. "office@uccc.in"
     hours: "", // e.g. "Mon–Sat, 10:00 AM – 6:00 PM"
-    mapEmbedUrl: "", // Google Maps "Embed a map" src URL
+    mapEmbedUrl: "https://www.google.com/maps?q=Biswal+Bagicha,+Tala+Telenga+Bazaar,+Cuttack+753009&output=embed",
   },
 
   socials: [
@@ -52,16 +52,3 @@ export const site = {
   /** Link to the online / downloadable membership application form, once ready. */
   applicationFormUrl: "",
 };
-
-export const nav = [
-  { href: "/about", label: "About" },
-  { href: "/leadership", label: "Leadership" },
-  { href: "/committee", label: "Committee" },
-  { href: "/membership", label: "Membership" },
-  { href: "/members", label: "Directory" },
-  { href: "/events", label: "Events" },
-  { href: "/news", label: "News" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/resources", label: "Resources" },
-  { href: "/contact", label: "Contact" },
-];

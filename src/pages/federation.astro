@@ -1,0 +1,46 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { associations, sections } from "@/data/federation";
+---
+<Base title="Federation & Sections" description="How the Utkal Cine Chamber of Commerce is organised: the Producers' and Distributors' Sections, the Exhibitors' associate body and 19 federated associations.">
+  <PageHeader eyebrow="The Federation" title="One chamber, the whole industry" description="U.C.C.C. is the apex body of Odisha's film industry. It works through two principal Sections and federates the associations of every craft that makes Odia cinema." />
+
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+    <p class="eyebrow">Sections</p>
+    <h2 class="mt-4 text-3xl md:text-4xl">How the Chamber is organised</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {sections.map((s) => {
+        const Tag = s.href ? "a" : "div";
+        return (
+          <Tag href={s.href} class:list={["card flex flex-col p-8", s.href && "card-hover group"]} data-reveal>
+            <p class="eyebrow">{s.role}</p>
+            <p class="mt-5 font-display text-4xl text-gold-light">{s.short}</p>
+            <h3 class="mt-3 text-xl">{s.name}</h3>
+            <p class="mt-4 text-sm leading-relaxed text-muted">{s.summary}</p>
+            {s.href && <span class="mt-auto pt-6 text-xs tracking-[0.16em] text-gold uppercase">Learn more →</span>}
+          </Tag>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface/40">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Affiliated associations</p>
+        <h2 class="mt-4 text-3xl md:text-4xl">{associations.length} associations, one voice</h2>
+        <p class="mt-5 text-muted">Directors, artists, technicians and other professionals are represented in the Chamber through their own associations. The President and Secretary of each affiliated association have voting rights in the U.C.C.C. General Body.</p>
+      </div>
+      <ol class="mt-12 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+        {associations.map((a, i) => (
+          <li class="flex gap-4 border-r border-b border-line bg-ink p-5">
+            <span class="font-display text-lg text-gold/70">{String(i + 1).padStart(2, "0")}</span>
+            <span class="text-[0.95rem] leading-snug">{a}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 text-sm text-muted">Other associations in allied or ancillary film-making activities can be admitted to the federation with the approval of the General Body. To affiliate your association, <a href="/contact" class="text-gold underline underline-offset-2">contact the Chamber office</a>.</p>
+    </div>
+  </section>
+</Base>

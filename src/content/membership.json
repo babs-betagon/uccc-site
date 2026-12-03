@@ -1,44 +1,29 @@
 [
   {
-    "id": "producer",
-    "name": "Producer",
-    "summary": "For individuals and banners producing feature films, web series and other screen content in Odisha.",
+    "id": "uccc-member",
+    "body": "uccc",
+    "name": "Member",
+    "voting": true,
+    "summary": "For producers and distributors who have produced or distributed at least one theatrically released, censor-certified feature film, and who regularly renew membership and take part in the Chamber's activities.",
+    "eligibility": "At least one theatrically released feature film certified by the competent authority.",
+    "benefits": ["Voting rights in the General Body", "Eligible to contest elections (subject to Bye-Laws §9 & §11)", "Title registration and dispute resolution services"],
     "order": 1
   },
   {
-    "id": "distributor",
-    "name": "Distributor",
-    "summary": "For film distribution houses and agents releasing films across Odisha and beyond.",
+    "id": "uccc-provisional",
+    "body": "uccc",
+    "name": "Provisional Member",
+    "voting": false,
+    "summary": "For producers or distributors who intend to produce or distribute a feature film, shown by registering the film's title with U.C.C.C.",
+    "eligibility": "Title of an upcoming feature film registered with U.C.C.C.",
+    "benefits": ["Title registration and Chamber services", "Converted to full Member on theatrical release and censor certification"],
     "order": 2
   },
-  {
-    "id": "exhibitor",
-    "name": "Exhibitor",
-    "summary": "For cinema halls, multiplexes and theatre owners screening films in the state.",
-    "order": 3
-  },
-  {
-    "id": "studio",
-    "name": "Studio",
-    "summary": "For shooting floors, post-production, sound and VFX facilities serving the industry.",
-    "order": 4
-  },
-  {
-    "id": "director",
-    "name": "Director",
-    "summary": "For film directors and creative heads working in Odia cinema.",
-    "order": 5
-  },
-  {
-    "id": "technician",
-    "name": "Technician",
-    "summary": "For cinematographers, editors, sound designers and other craft professionals.",
-    "order": 6
-  },
-  {
-    "id": "artist",
-    "name": "Artist",
-    "summary": "For actors, singers, musicians and performing artists in the film industry.",
-    "order": 7
-  }
+  { "id": "ofpa-full", "body": "ofpa", "name": "Full Fledged Member", "voting": true, "summary": "Established producers with released or registered works.", "order": 1 },
+  { "id": "ofpa-provisional", "body": "ofpa", "name": "Provisional Member", "voting": false, "summary": "Emerging producers and students.", "order": 2 },
+  { "id": "ofpa-corporate", "body": "ofpa", "name": "Corporate Member", "summary": "Production companies and OTT platforms.", "order": 3 },
+  { "id": "ofpa-honorary", "body": "ofpa", "name": "Honorary Member", "voting": false, "summary": "Individuals with outstanding contributions to Indian cinema. Honorary Members do not vote.", "order": 4 },
+  { "id": "ofds-founder", "body": "ofds", "name": "Founder Member", "summary": "Founding distributor members of the Syndicate.", "order": 1 },
+  { "id": "ofds-regular", "body": "ofds", "name": "Regular Member", "summary": "Distributors holding rights to new all-India Hindi/English releases or pan-world Odia feature film releases.", "order": 2 },
+  { "id": "ofds-provisional", "body": "ofds", "name": "Provisional Member", "summary": "Newly admitted distributors, sponsored by a proposer and a seconder who are existing members.", "order": 3 }
 ]

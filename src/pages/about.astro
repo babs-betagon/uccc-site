@@ -2,72 +2,72 @@
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import { site } from "@/data/site";
+import { objectives } from "@/data/federation";
 
-const pillars = [
-  ["Mandate", "Registration, regulation and representation of Odisha's film trade."],
-  ["Mission", "Protect the craft, the commerce and the community of Odia cinema."],
-  ["Method", "Arbitration, advocacy, professional standards and industry gatherings."],
-];
-const objectives = [
-  "Promote and protect the interests of the Odia film industry and everyone who works in it.",
-  "Provide a forum for producers, distributors, exhibitors, technicians and artists to work together.",
-  "Settle trade disputes between members through fair, transparent arbitration.",
-  "Represent the industry before the State and Central governments on policy, taxation and regulation.",
-  "Encourage quality filmmaking, new talent and the wider reach of Odia cinema.",
-];
 const reg = site.registration;
 const facts = [
-  ["Status", "Non-profit industry association"],
-  ["Established", reg.established],
+  ["Status", "Non-profit society"],
   ["Registration", [reg.type, reg.number].filter(Boolean).join(" · ")],
-  ["Jurisdiction", "State of Odisha"],
+  ["Established", reg.established],
+  ["Registered office", site.contact.address.replace("\n", ", ")],
+  ["Principal Sections", "O.F.P.A. (Producers) · O.F.D.S. (Distributors)"],
+  ["Affiliated associations", "19"],
 ].filter(([, v]) => v);
+const conduct = [
+  "Abide by national and international laws governing media and entertainment.",
+  "Avoid plagiarism, piracy and unauthorised use of intellectual property.",
+  "Ensure safe, respectful and inclusive working environments.",
+  "Reject discrimination, harassment and exploitation in any form.",
+  "Commit to fair wages, transparent contracts and timely payments.",
+  "Use the Chamber's internal remedies before approaching courts or outside bodies.",
+];
 ---
-<Base title="About" description="The mandate, objectives and governance of the Utkal Cine Chamber of Commerce, the non-profit body of Odisha's film industry.">
-  <PageHeader eyebrow="About the Chamber" title="An industry body built on collective purpose" description="The Chamber brings producers, distributors, exhibitors, technicians and artists into a single forum for fair practice and shared growth." />
+<Base title="About" description="The aims, structure and governance of the Utkal Cine Chamber of Commerce, the non-profit apex body of Odisha's film industry.">
+  <PageHeader eyebrow="About the Chamber" title="The apex body of Odia cinema" description="The Utkal Cine Chamber of Commerce brings producers, distributors and the associations of every film craft into one forum for fair practice, protection and shared growth." />
 
-  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-    <div class="grid gap-6 md:grid-cols-3">
-      {pillars.map(([t, c]) => (
-        <div class="card p-8" data-reveal>
-          <p class="eyebrow">{t}</p>
-          <p class="mt-4 font-display text-xl leading-snug">{c}</p>
-        </div>
-      ))}
+  <section class="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-[1.3fr_1fr]">
+    <div data-reveal>
+      <p class="eyebrow">Aims &amp; objectives</p>
+      <h2 class="mt-4 text-3xl md:text-4xl">What the Chamber works for</h2>
+      <div class="gold-rule mt-5"></div>
+      <ol class="mt-8 space-y-5">
+        {objectives.map((o, i) => (
+          <li class="flex gap-5">
+            <span class="w-7 shrink-0 font-display text-lg text-gold">{String(i + 1).padStart(2, "0")}</span>
+            <span class="leading-relaxed text-muted">{o}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 text-xs text-muted/70">Source: U.C.C.C. Bye-Laws §5. Membership is open to Indian nationals, international individuals and companies, subject to Indian law.</p>
     </div>
-  </section>
-
-  <section class="border-t border-line">
-    <div class="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.3fr_1fr]">
-      <div data-reveal>
-        <p class="eyebrow">Objectives</p>
-        <h2 class="mt-4 text-3xl md:text-4xl">What the Chamber works for</h2>
-        <div class="gold-rule mt-5"></div>
-        <ol class="mt-8 space-y-5">
-          {objectives.map((o, i) => (
-            <li class="flex gap-5">
-              <span class="font-display text-xl text-gold">{String(i + 1).padStart(2, "0")}</span>
-              <span class="leading-relaxed text-muted">{o}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-8 text-xs text-muted/70">The complete aims and objects are set out in the Chamber's bye-laws, available under <a href="/resources" class="text-gold underline underline-offset-2">Resources</a>.</p>
-      </div>
-      <aside class="card h-fit p-8" data-reveal>
+    <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+      <div class="card p-8" data-reveal>
         <p class="eyebrow">At a glance</p>
         <dl class="mt-6 divide-y divide-line">
           {facts.map(([k, v]) => (
-            <div class="flex justify-between gap-6 py-4 text-sm">
-              <dt class="text-muted">{k}</dt>
+            <div class="flex justify-between gap-6 py-3.5 text-sm">
+              <dt class="shrink-0 text-muted">{k}</dt>
               <dd class="text-right">{v}</dd>
             </div>
           ))}
         </dl>
-        <div class="mt-8 flex flex-col gap-3">
-          <a href="/leadership" class="btn btn-ghost">Office bearers</a>
-          <a href="/membership" class="btn btn-gold">Become a member</a>
-        </div>
-      </aside>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a href="/federation" class="btn btn-ghost">Federation &amp; Sections</a>
+        <a href="/leadership" class="btn btn-ghost">Leadership</a>
+        <a href="/membership" class="btn btn-gold">Become a member</a>
+      </div>
+    </aside>
+  </section>
+
+  <section id="code-of-conduct" class="scroll-mt-24 border-t border-line bg-surface/40">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+      <p class="eyebrow">Code of conduct</p>
+      <h2 class="mt-4 text-3xl md:text-4xl">What every member commits to</h2>
+      <ul class="mt-10 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+        {conduct.map((c) => <li class="bg-ink p-6 text-[0.95rem] leading-relaxed text-fg/85">{c}</li>)}
+      </ul>
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-muted">Breaches are dealt with by the Executive Committee and the General Body. A first offence carries a one-month suspension and a fine, a second a two-month suspension and a fine, and a third a permanent or indefinite restriction. Members may be suspended for up to one year or expelled for at least six years for serious misconduct, after due notice and a hearing (Bye-Laws §6(j), §19(m)).</p>
     </div>
   </section>
 </Base>

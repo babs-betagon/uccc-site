@@ -1,0 +1,40 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import NewsCard from "@/components/NewsCard.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { getNotices } from "@/lib/content";
+import { keyDates } from "@/data/federation";
+const notices = await getNotices();
+---
+<Base title="Notices & Circulars" description="Official circulars, election notices and key membership dates of the Utkal Cine Chamber of Commerce.">
+  <PageHeader eyebrow="Official notices" title="Notices & circulars" description="Circulars issued by the Chamber are binding on members. Election circulars, voter lists and General Body notices are published here." />
+
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+    <h2 class="text-3xl">Latest notices</h2>
+    <div class="mt-8">
+      {notices.length ? (
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{notices.map((n) => <NewsCard article={n} />)}</div>
+      ) : (
+        <EmptyState title="No notices published yet" description="Circulars and election notices will appear here as soon as the Chamber issues them." />
+      )}
+    </div>
+  </section>
+
+  <section id="key-dates" class="scroll-mt-24 border-t border-line bg-surface/40">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+      <p class="eyebrow">Calendar</p>
+      <h2 class="mt-4 text-3xl md:text-4xl">Key dates every member should know</h2>
+      <ol class="mt-10 divide-y divide-line border-y border-line">
+        {keyDates.map((d) => (
+          <li class="grid gap-2 py-5 md:grid-cols-[16rem_1fr_auto] md:items-baseline md:gap-8" data-reveal>
+            <p class="font-display text-xl text-gold-light">{d.when}</p>
+            <p class="text-[0.95rem] text-fg/85">{d.what}</p>
+            <p class="text-xs text-muted">{d.ref}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-sm text-muted">Exact dates for the AGM and elections are announced by circular from the Executive Committee.</p>
+    </div>
+  </section>
+</Base>

@@ -6,26 +6,27 @@ const columns = [
     title: "Chamber",
     links: [
       { href: "/about", label: "About" },
-      { href: "/leadership", label: "Office Bearers" },
-      { href: "/committee", label: "Committee" },
+      { href: "/federation", label: "Federation & Sections" },
+      { href: "/leadership", label: "Leadership" },
       { href: "/contact", label: "Contact" },
     ],
   },
   {
-    title: "Membership",
+    title: "Services",
     links: [
-      { href: "/membership", label: "Categories & Fees" },
-      { href: "/membership#apply", label: "How to Apply" },
-      { href: "/members", label: "Member Directory" },
+      { href: "/services/title-registration", label: "Title Registration" },
+      { href: "/services/picture-registration", label: "Picture Registration" },
+      { href: "/services/disputes", label: "Disputes & Dues" },
+      { href: "/membership", label: "Membership" },
     ],
   },
   {
-    title: "Newsroom",
+    title: "Information",
     links: [
+      { href: "/notices", label: "Notices & Circulars" },
+      { href: "/documents", label: "Bye-Laws & Documents" },
       { href: "/news", label: "News" },
       { href: "/events", label: "Events" },
-      { href: "/gallery", label: "Gallery" },
-      { href: "/resources", label: "Resources" },
     ],
   },
 ];
@@ -39,11 +40,12 @@ const regLine = [registration.type, registration.number].filter(Boolean).join(" 
       <p class="font-display text-2xl">{site.name}</p>
       <div class="gold-rule mt-4"></div>
       <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-        A non-profit body representing the producers, distributors, exhibitors and creative professionals of Odisha's film industry.
+        The apex body of Odisha's film industry, federating producers, distributors and 19 affiliated associations.
       </p>
+      {contact.address && <p class="mt-6 text-sm leading-relaxed whitespace-pre-line text-fg/80">{contact.address}</p>}
       {
         (contact.email || contact.phone) && (
-          <ul class="mt-6 space-y-1.5 text-sm">
+          <ul class="mt-3 space-y-1.5 text-sm">
             {contact.phone && <li><a class="text-fg/85 hover:text-gold" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>}
             {contact.email && <li><a class="text-fg/85 hover:text-gold" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
           </ul>

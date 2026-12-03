@@ -5,24 +5,41 @@ const groups = [
   {
     label: "The Chamber",
     items: [
-      { href: "/about", label: "About UCCC" },
-      { href: "/leadership", label: "Office Bearers" },
-      { href: "/committee", label: "Committee" },
+      { href: "/about", label: "About U.C.C.C." },
+      { href: "/federation", label: "Federation & Sections" },
+      { href: "/leadership", label: "Leadership & Committees" },
+    ],
+  },
+  {
+    label: "Services",
+    items: [
+      { href: "/services/title-registration", label: "Title Registration" },
+      { href: "/services/picture-registration", label: "Picture Registration" },
+      { href: "/services/disputes", label: "Disputes & Dues Recovery" },
+      { href: "/services/anti-piracy", label: "Anti-Piracy & IP" },
     ],
   },
   {
     label: "Membership",
     items: [
-      { href: "/membership", label: "Categories & How to Join" },
+      { href: "/membership", label: "Who Can Join" },
+      { href: "/ofpa", label: "Producers — O.F.P.A." },
+      { href: "/ofds", label: "Distributors — O.F.D.S." },
       { href: "/members", label: "Member Directory" },
+    ],
+  },
+  {
+    label: "Media",
+    items: [
+      { href: "/news", label: "News" },
+      { href: "/events", label: "Events" },
+      { href: "/gallery", label: "Gallery" },
     ],
   },
 ];
 const links = [
-  { href: "/events", label: "Events" },
-  { href: "/news", label: "News" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/resources", label: "Resources" },
+  { href: "/notices", label: "Notices" },
+  { href: "/documents", label: "Documents" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -41,7 +58,7 @@ const groupActive = (g: (typeof groups)[number]) => g.items.some((i) => isActive
       </span>
     </a>
 
-    <ul class="hidden items-center gap-7 lg:flex">
+    <ul class="hidden items-center gap-6 lg:flex">
       {
         groups.map((g) => (
           <li class="group relative">
@@ -77,7 +94,7 @@ const groupActive = (g: (typeof groups)[number]) => g.items.some((i) => isActive
     </ul>
 
     <div class="flex items-center gap-2">
-      <a href="/membership#apply" class="btn btn-gold !px-5 !py-2.5">Join UCCC</a>
+      <a href="/membership" class="btn btn-gold !px-5 !py-2.5">Join UCCC</a>
       <button id="menu-open" type="button" class="p-2 lg:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
@@ -106,7 +123,7 @@ const groupActive = (g: (typeof groups)[number]) => g.items.some((i) => isActive
     <div class="py-4">
       {links.map((l) => <a href={l.href} class:list={["block py-2 text-[0.95rem]", isActive(l.href) ? "text-gold" : "text-fg/85"]}>{l.label}</a>)}
     </div>
-    <a href="/membership#apply" class="btn btn-gold mt-2 w-full">Join UCCC</a>
+    <a href="/membership" class="btn btn-gold mt-2 w-full">Join UCCC</a>
   </div>
 </dialog>
 

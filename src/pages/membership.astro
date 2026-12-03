@@ -4,52 +4,80 @@ import PageHeader from "@/components/PageHeader.astro";
 import ContactForm from "@/components/ContactForm.astro";
 import { site } from "@/data/site";
 import { getMembershipCategories } from "@/lib/content";
-const categories = await getMembershipCategories();
+const tiers = await getMembershipCategories("uccc");
+
+const paths = [
+  { who: "Producers", how: "Join U.C.C.C. as a Member or Provisional Member through the Producers' Section.", href: "/ofpa", cta: "O.F.P.A. membership" },
+  { who: "Distributors", how: "Join U.C.C.C. through the Distributors' Syndicate, with a proposer and seconder.", href: "/ofds", cta: "O.F.D.S. membership" },
+  { who: "Directors, artists, technicians & crafts", how: "You're represented through your craft's affiliated association, such as the directors', artists', technicians' or cinematographers' association.", href: "/federation", cta: "See the 19 associations" },
+  { who: "Theatre owners & exhibitors", how: "Exhibitors have their own registered associate body, affiliated to U.C.C.C.", href: "/federation", cta: "About the Sections" },
+];
 const steps = [
-  ["Choose your category", "Pick the membership category that matches your role in the industry."],
-  ["Submit the application", "Fill in the application form with the supporting documents listed in it."],
-  ["Scrutiny & approval", "The Executive Committee reviews the application as per the bye-laws."],
-  ["Pay & receive membership", "On approval, pay the admission fee and subscription to receive your membership number."],
+  ["Get the application form", "Collect the prescribed membership form from the Chamber office. A form fee applies."],
+  ["Submit to the Secretary", "Submit the completed form, with supporting documents, to the Secretary of U.C.C.C."],
+  ["Section review", "The Secretary reviews your application with the Producers' or Distributors' Section."],
+  ["Executive Committee approval", "The Executive Committee decides on admission. On approval, pay the admission fee and annual subscription."],
+];
+const rules = [
+  "Membership is open to individuals, firms, companies and other entities engaged in film production or distribution, in India or abroad.",
+  "Membership is not granted on the basis of dubbed-version films alone. Applications must relate to original feature or non-feature films.",
+  "The admission fee, title registration fee and form fee are set by the Executive Committee from time to time.",
+  "The annual subscription is due by the last day of February. A late fee applies after that, and rights are forfeited if it is unpaid by 31 March.",
+  "Members who don't renew for five consecutive years cease to be members and must apply afresh.",
+  "Members may pay a 10-year advance subscription in one go.",
+  "Each corporate entity has one vote, registered with U.C.C.C. in advance.",
 ];
 ---
-<Base title="Membership" description="Membership categories, eligibility, fees and how to join the Utkal Cine Chamber of Commerce.">
-  <PageHeader eyebrow="Membership" title="Join the Chamber" description="Membership is open to every part of the Odia film ecosystem — from producers and distributors to exhibitors, studios, technicians and artists." />
+<Base title="Membership" description="Who can join the Utkal Cine Chamber of Commerce, the Member and Provisional Member tiers, and how to apply.">
+  <PageHeader eyebrow="Membership" title="Join the Chamber" description="U.C.C.C. membership is for producers and distributors. Every other part of the industry is represented through its own affiliated association." />
 
-  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {categories.map((c) => (
-        <article id={c.id} class="card card-hover flex scroll-mt-28 flex-col p-8" data-reveal>
-          <p class="eyebrow">Category</p>
-          <h2 class="mt-3 text-[1.75rem]">{c.data.name}</h2>
-          <p class="mt-4 text-sm leading-relaxed text-muted">{c.data.summary}</p>
-          {c.data.eligibility && (
-            <p class="mt-5 border-l border-hairline pl-4 text-sm leading-relaxed"><span class="text-muted">Eligibility · </span>{c.data.eligibility}</p>
-          )}
-          {c.data.benefits.length > 0 && (
-            <ul class="mt-6 space-y-2 text-sm text-muted">
-              {c.data.benefits.map((b) => <li class="flex gap-3"><span class="text-gold">—</span>{b}</li>)}
-            </ul>
-          )}
-          <div class="mt-auto pt-8">
-            {c.data.fee && <p class="font-display text-2xl text-gold-light">{c.data.fee}</p>}
-          </div>
-        </article>
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+    <p class="eyebrow">Find your path</p>
+    <h2 class="mt-4 text-3xl md:text-4xl">Where do you fit in?</h2>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {paths.map((p) => (
+        <a href={p.href} class="card card-hover group flex flex-col p-7" data-reveal>
+          <h3 class="text-2xl">{p.who}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">{p.how}</p>
+          <span class="mt-auto pt-6 text-xs tracking-[0.16em] text-gold uppercase">{p.cta} →</span>
+        </a>
       ))}
-      <a href="#apply" class="card flex flex-col justify-center border-hairline bg-gold/10 p-8" data-reveal>
-        <p class="eyebrow">Not sure which fits?</p>
-        <p class="mt-3 font-display text-2xl text-gold-light">See how to apply →</p>
-      </a>
     </div>
-    {categories.every((c) => !c.data.fee) && (
-      <p class="mt-8 text-sm text-muted">Admission fees, annual subscriptions and eligibility for each category are set by the Chamber's bye-laws. Contact the office for the current schedule.</p>
-    )}
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+      <p class="eyebrow">U.C.C.C. membership</p>
+      <h2 class="mt-4 text-3xl md:text-4xl">Two tiers of membership</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {tiers.map((t) => (
+          <article id={t.id} class="card flex scroll-mt-28 flex-col p-8" data-reveal>
+            <p class:list={["eyebrow", !t.data.voting && "!text-muted"]}>{t.data.voting ? "Voting rights" : "No voting rights"}</p>
+            <h3 class="mt-3 text-3xl">{t.data.name}</h3>
+            <p class="mt-4 text-sm leading-relaxed text-muted">{t.data.summary}</p>
+            {t.data.eligibility && <p class="mt-5 border-l border-hairline pl-4 text-sm leading-relaxed"><span class="text-muted">Eligibility · </span>{t.data.eligibility}</p>}
+            {t.data.benefits.length > 0 && (
+              <ul class="mt-6 space-y-2 text-sm text-muted">
+                {t.data.benefits.map((b) => <li class="flex gap-3"><span class="text-gold">—</span>{b}</li>)}
+              </ul>
+            )}
+            {t.data.fee && <p class="mt-auto pt-8 font-display text-2xl text-gold-light">{t.data.fee}</p>}
+          </article>
+        ))}
+      </div>
+      <h3 class="mt-16 text-2xl">Membership rules</h3>
+      <ul class="mt-6 grid gap-3 md:grid-cols-2">
+        {rules.map((r) => <li class="flex gap-3 text-sm leading-relaxed text-muted"><span class="text-gold">—</span>{r}</li>)}
+      </ul>
+      <p class="mt-8 text-xs text-muted/70">Source: U.C.C.C. Bye-Laws §5(b), §6(a), §7, §8, §9(c).</p>
+    </div>
   </section>
 
   <section id="apply" class="scroll-mt-20 border-t border-line bg-surface/40">
-    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
       <p class="eyebrow">How to apply</p>
       <h2 class="mt-4 text-3xl md:text-5xl">Four steps to membership</h2>
-      <ol class="mt-14 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-4">
+      <ol class="mt-12 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-4">
         {steps.map(([t, c], i) => (
           <li class="bg-ink p-7" data-reveal>
             <p class="font-display text-4xl text-gold">{String(i + 1).padStart(2, "0")}</p>
@@ -59,8 +87,9 @@ const steps = [
         ))}
       </ol>
       <div class="mt-10 flex flex-wrap gap-3">
-        {site.applicationFormUrl && <a href={site.applicationFormUrl} class="btn btn-gold">Get the application form</a>}
-        <a href="/contact" class="btn btn-ghost">Talk to the office</a>
+        {site.applicationFormUrl && <a href={site.applicationFormUrl} class="btn btn-gold">Download the application form</a>}
+        <a href="/services/title-registration" class="btn btn-ghost">Register a title first</a>
+        <a href="/contact" class="btn btn-ghost">Contact the office</a>
       </div>
       {(site.formEndpoint || site.contact.email) && (
         <div class="mt-16 max-w-3xl">

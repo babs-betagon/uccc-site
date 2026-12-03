@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import { site } from "@/data/site";
+import logo from "@/assets/brand/logo-dark.png";
 
 const columns = [
   {
@@ -37,9 +39,8 @@ const regLine = [registration.type, registration.number].filter(Boolean).join(" 
 <footer class="border-t border-line bg-surface">
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div>
-      <p class="font-display text-2xl">{site.name}</p>
-      <div class="gold-rule mt-4"></div>
-      <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+      <a href="/" aria-label={`${site.name} — home`}><Image src={logo} alt={site.name} width={240} densities={[1, 2]} class="h-auto w-60" /></a>
+      <p class="mt-6 max-w-sm text-sm leading-relaxed text-muted">
         The apex body of Odisha's film industry, federating producers, distributors and 19 affiliated associations.
       </p>
       {contact.address && <p class="mt-6 text-sm leading-relaxed whitespace-pre-line text-fg/80">{contact.address}</p>}

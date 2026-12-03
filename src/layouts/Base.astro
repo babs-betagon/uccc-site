@@ -4,7 +4,6 @@ import { getImage } from "astro:assets";
 import Navbar from "@/components/Navbar.astro";
 import Footer from "@/components/Footer.astro";
 import { site } from "@/data/site";
-import hero from "@/assets/hero-cinema.jpg";
 
 interface Props {
   title?: string;
@@ -16,8 +15,9 @@ interface Props {
 const { title, description = site.description, image, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Home of Odia Cinema`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const og = await getImage({ src: image ?? hero, width: 1200, height: 630, fit: "cover", format: "jpg" });
-const ogUrl = new URL(og.src, site.url).href;
+// Default share image is the branded /og-image.jpg; pages with their own cover use that instead.
+const ogSrc = image ? (await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg" })).src : "/og-image.jpg";
+const ogUrl = new URL(ogSrc, site.url).href;
 
 const sameAs = site.socials.map((s) => s.href);
 const jsonLd = {
@@ -26,6 +26,7 @@ const jsonLd = {
   name: site.name,
   alternateName: site.shortName,
   url: site.url,
+  logo: new URL("/icon-512.png", site.url).href,
   description: site.description,
   ...(site.contact.email && { email: site.contact.email }),
   ...(site.contact.phone && { telephone: site.contact.phone }),
@@ -48,6 +49,9 @@ const jsonLd = {
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0b0b0b" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />
@@ -59,6 +63,7 @@ const jsonLd = {
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title ?? site.name} />
     <meta name="twitter:description" content={description} />

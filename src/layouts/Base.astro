@@ -1,0 +1,94 @@
+---
+import "@/styles/global.css";
+import { getImage } from "astro:assets";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import { site } from "@/data/site";
+import hero from "@/assets/hero-cinema.jpg";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, image, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Home of Odia Cinema`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = await getImage({ src: image ?? hero, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const ogUrl = new URL(og.src, site.url).href;
+
+const sameAs = site.socials.map((s) => s.href);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: site.name,
+  alternateName: site.shortName,
+  url: site.url,
+  description: site.description,
+  ...(site.contact.email && { email: site.contact.email }),
+  ...(site.contact.phone && { telephone: site.contact.phone }),
+  ...(site.contact.address && {
+    address: { "@type": "PostalAddress", streetAddress: site.contact.address, addressRegion: "Odisha", addressCountry: "IN" },
+  }),
+  ...(site.registration.established && { foundingDate: site.registration.established }),
+  ...(sameAs.length && { sameAs }),
+};
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? site.name} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body class="min-h-dvh">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+    <Navbar />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Reveal-on-scroll (progressive enhancement — content is visible without JS)
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-in");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: "0px 0px -60px 0px" },
+      );
+      document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@import "@fontsource/bodoni-moda/400.css";
+@import "@fontsource/bodoni-moda/400-italic.css";
+@import "@fontsource-variable/dm-sans";
+
+/* Cinematic dark palette carried over from V1: #080808 / #121212 / #D4AF37 / #F4D06F */
+@theme {
+  --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #0b0b0b;
+  --color-surface: #141414;
+  --color-raised: #1b1b1b;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-hairline: rgb(212 175 55 / 0.28);
+  --color-fg: #f5f3ee;
+  --color-muted: #a3a09a;
+  --color-gold: #d4af37;
+  --color-gold-light: #f4d06f;
+
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+@utility gold-rule {
+  height: 1px;
+  width: 3.5rem;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+}
+
+@utility card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  box-shadow: 0 24px 60px -32px rgb(0 0 0 / 0.9);
+  transition:
+    border-color 0.4s var(--ease-cine),
+    transform 0.4s var(--ease-cine);
+}
+
+@utility card-hover {
+  &:hover {
+    border-color: var(--color-hairline);
+    transform: translateY(-4px);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  &:hover {
+    background: var(--color-gold-light);
+  }
+}
+
+@utility btn-ghost {
+  border-color: rgb(255 255 255 / 0.22);
+  color: var(--color-fg);
+  &:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+}
+
+@utility prose-cine {
+  color: var(--color-muted);
+  line-height: 1.8;
+  & > * + * {
+    margin-top: 1.1em;
+  }
+  & h2,
+  & h3 {
+    color: var(--color-fg);
+    margin-top: 2em;
+  }
+  & h2 {
+    font-size: 1.75rem;
+  }
+  & h3 {
+    font-size: 1.35rem;
+  }
+  & a {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & strong {
+    color: var(--color-fg);
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  & img {
+    margin-block: 2em;
+  }
+}
+
+/* Reveal-on-scroll — only animates when JS has run and the user allows motion */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.9s var(--ease-cine),
+      transform 0.9s var(--ease-cine);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Film grain overlay on hero sections */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

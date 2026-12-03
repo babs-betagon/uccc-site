@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import { formatDate, getNews } from "@/lib/content";
+
+export async function getStaticPaths() {
+  return (await getNews()).map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+const { article } = Astro.props;
+const { title, date, summary, cover } = article.data;
+const { Content } = await render(article);
+---
+<Base title={title} description={summary} image={cover}>
+  <article class="mx-auto max-w-3xl px-5 pt-36 pb-24 md:px-8 md:pt-44">
+    <a href="/news" class="eyebrow !text-muted hover:!text-gold">← All news</a>
+    <time class="eyebrow mt-8 block" datetime={date.toISOString()}>{formatDate(date, { day: "numeric", month: "long", year: "numeric" })}</time>
+    <h1 class="mt-4 text-4xl leading-tight md:text-5xl">{title}</h1>
+    <p class="mt-6 text-lg leading-relaxed text-fg/80">{summary}</p>
+    {cover && <Image src={cover} alt="" widths={[640, 960, 1280]} sizes="(min-width:768px) 768px, 100vw" class="mt-10 w-full" loading="eager" />}
+    <div class="prose-cine mt-10"><Content /></div>
+  </article>
+</Base>

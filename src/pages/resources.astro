@@ -1,0 +1,20 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import ResourceRow from "@/components/ResourceRow.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { getResources } from "@/lib/content";
+const resources = await getResources();
+const kinds = [...new Set(resources.map((r) => r.data.kind))];
+---
+<Base title="Resources & Downloads" description="Bye-laws, forms, circulars and notices of the Utkal Cine Chamber of Commerce.">
+  <PageHeader eyebrow="Downloads" title="Resources" description="Bye-laws, application forms, circulars and official notices." />
+  <section class="mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-28">
+    {resources.length ? kinds.map((k, i) => (
+      <div class:list={[i > 0 && "mt-16"]}>
+        <h2 class="text-2xl">{k}</h2>
+        <div class="mt-6 grid gap-3">{resources.filter((r) => r.data.kind === k).map((r) => <ResourceRow resource={r} />)}</div>
+      </div>
+    )) : <EmptyState title="Documents coming soon" description="The bye-laws, forms and circulars will be available to download here." />}
+  </section>
+</Base>

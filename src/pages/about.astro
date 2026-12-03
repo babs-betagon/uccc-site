@@ -1,0 +1,73 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { site } from "@/data/site";
+
+const pillars = [
+  ["Mandate", "Registration, regulation and representation of Odisha's film trade."],
+  ["Mission", "Protect the craft, the commerce and the community of Odia cinema."],
+  ["Method", "Arbitration, advocacy, professional standards and industry gatherings."],
+];
+const objectives = [
+  "Promote and protect the interests of the Odia film industry and everyone who works in it.",
+  "Provide a forum for producers, distributors, exhibitors, technicians and artists to work together.",
+  "Settle trade disputes between members through fair, transparent arbitration.",
+  "Represent the industry before the State and Central governments on policy, taxation and regulation.",
+  "Encourage quality filmmaking, new talent and the wider reach of Odia cinema.",
+];
+const reg = site.registration;
+const facts = [
+  ["Status", "Non-profit industry association"],
+  ["Established", reg.established],
+  ["Registration", [reg.type, reg.number].filter(Boolean).join(" · ")],
+  ["Jurisdiction", "State of Odisha"],
+].filter(([, v]) => v);
+---
+<Base title="About" description="The mandate, objectives and governance of the Utkal Cine Chamber of Commerce, the non-profit body of Odisha's film industry.">
+  <PageHeader eyebrow="About the Chamber" title="An industry body built on collective purpose" description="The Chamber brings producers, distributors, exhibitors, technicians and artists into a single forum for fair practice and shared growth." />
+
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    <div class="grid gap-6 md:grid-cols-3">
+      {pillars.map(([t, c]) => (
+        <div class="card p-8" data-reveal>
+          <p class="eyebrow">{t}</p>
+          <p class="mt-4 font-display text-xl leading-snug">{c}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.3fr_1fr]">
+      <div data-reveal>
+        <p class="eyebrow">Objectives</p>
+        <h2 class="mt-4 text-3xl md:text-4xl">What the Chamber works for</h2>
+        <div class="gold-rule mt-5"></div>
+        <ol class="mt-8 space-y-5">
+          {objectives.map((o, i) => (
+            <li class="flex gap-5">
+              <span class="font-display text-xl text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span class="leading-relaxed text-muted">{o}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-8 text-xs text-muted/70">The complete aims and objects are set out in the Chamber's bye-laws, available under <a href="/resources" class="text-gold underline underline-offset-2">Resources</a>.</p>
+      </div>
+      <aside class="card h-fit p-8" data-reveal>
+        <p class="eyebrow">At a glance</p>
+        <dl class="mt-6 divide-y divide-line">
+          {facts.map(([k, v]) => (
+            <div class="flex justify-between gap-6 py-4 text-sm">
+              <dt class="text-muted">{k}</dt>
+              <dd class="text-right">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-8 flex flex-col gap-3">
+          <a href="/leadership" class="btn btn-ghost">Office bearers</a>
+          <a href="/membership" class="btn btn-gold">Become a member</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

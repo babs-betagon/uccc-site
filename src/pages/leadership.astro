@@ -1,0 +1,19 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import PersonCard from "@/components/PersonCard.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { getPeople } from "@/lib/content";
+const people = await getPeople("office-bearer");
+---
+<Base title="Office Bearers" description="The elected office bearers of the Utkal Cine Chamber of Commerce.">
+  <PageHeader eyebrow="Governance" title="Office Bearers" description="The elected leadership responsible for the Chamber's direction, finances and representation." />
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    {people.length ? (
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{people.map((p) => <PersonCard person={p} large />)}</div>
+    ) : (
+      <EmptyState title="Office bearers will be announced shortly" description="Details of the current elected office bearers will be published here." />
+    )}
+    <p class="mt-12 text-sm text-muted">See also the <a href="/committee" class="text-gold underline underline-offset-2">Executive Committee</a>.</p>
+  </section>
+</Base>

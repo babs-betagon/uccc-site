@@ -1,0 +1,199 @@
+---
+import { Picture, Image } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import PersonCard from "@/components/PersonCard.astro";
+import EventCard from "@/components/EventCard.astro";
+import NewsCard from "@/components/NewsCard.astro";
+import ResourceRow from "@/components/ResourceRow.astro";
+import { site } from "@/data/site";
+import { getEvents, getGallery, getMembershipCategories, getNews, getPeople, getResources } from "@/lib/content";
+import hero from "@/assets/hero-cinema.jpg";
+
+const [bearers, categories, events, news, gallery, resources] = await Promise.all([
+  getPeople("office-bearer"),
+  getMembershipCategories(),
+  getEvents(),
+  getNews(),
+  getGallery(),
+  getResources(),
+]);
+const stats = site.stats.filter((s) => s.value);
+const eventsPreview = (events.upcoming.length ? events.upcoming : events.past).slice(0, 3);
+
+const pillars = [
+  ["Advocacy", "Representing the Odia film trade before government, regulators and national industry bodies."],
+  ["Standards", "Title registration, arbitration and fair-practice frameworks across production, distribution and exhibition."],
+  ["Community", "Screenings, events and professional networks that connect the industry across Odisha."],
+];
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="grain relative flex min-h-[92svh] items-end overflow-hidden">
+    <Picture
+      src={hero}
+      formats={["avif", "webp"]}
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      alt="Film crew at work on an Odia cinema set at night"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 size-full object-cover"
+    />
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_11_11/0.35)_0%,rgb(11_11_11/0.7)_55%,#0b0b0b_100%)]"></div>
+    <div class="relative mx-auto w-full max-w-7xl px-5 pb-20 md:px-8 md:pb-28">
+      <p class="eyebrow">{site.name}</p>
+      <h1 class="mt-6 max-w-4xl text-[2.6rem] leading-[1.04] md:text-7xl">The Home of Odisha's <em class="text-gold-light">Film Industry</em></h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-fg/75 md:text-lg">
+        Uniting producers, distributors, exhibitors, technicians and artists under one chamber — protecting the craft, the trade and the future of Odia cinema.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/membership" class="btn btn-gold">Become a Member</a>
+        <a href="/about" class="btn btn-ghost">About the Chamber</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    stats.length > 0 && (
+      <section class="border-b border-line">
+        <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-5 py-14 md:px-8 lg:grid-cols-4">
+          {stats.map((s) => (
+            <div data-reveal>
+              <dd class="font-display text-5xl text-gold md:text-6xl">{s.value}</dd>
+              <dt class="mt-2 text-xs tracking-[0.2em] text-muted uppercase">{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+
+  <!-- The Chamber -->
+  <section class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-2">
+    <SectionHeader
+      eyebrow="The Chamber"
+      title="One industry, one voice"
+      description="The Utkal Cine Chamber of Commerce is a non-profit body that represents the collective interests of Odisha's film trade — from production and distribution to exhibition and the allied crafts."
+      href="/about"
+      cta="Our mandate"
+      stack
+    />
+    <div class="space-y-8 self-center">
+      {
+        pillars.map(([t, c]) => (
+          <div class="border-l border-hairline pl-6" data-reveal>
+            <p class="font-display text-2xl">{t}</p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{c}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    bearers.length > 0 && (
+      <section class="border-t border-line">
+        <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+          <SectionHeader eyebrow="Governance" title="Office Bearers" description="The elected leadership guiding the Chamber's mandate." href="/leadership" cta="View all" />
+          <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {bearers.slice(0, 4).map((p) => <PersonCard person={p} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Membership -->
+  <section class="border-t border-line bg-surface/40">
+    <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <SectionHeader eyebrow="Membership" title="A place for every role in cinema" description="Membership is open to every part of the Odia film ecosystem. Choose the category that matches your work." href="/membership" cta="Categories & how to join" />
+      <ul class="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {
+          categories.map((c) => (
+            <li class="bg-ink p-7 transition-colors hover:bg-surface" data-reveal>
+              <a href={`/membership#${c.id}`} class="group block">
+                <p class="font-display text-2xl transition-colors group-hover:text-gold">{c.data.name}</p>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{c.data.summary}</p>
+              </a>
+            </li>
+          ))
+        }
+        <li class="flex items-center bg-gold/10 p-7" data-reveal>
+          <a href="/membership#apply" class="group block">
+            <p class="eyebrow">Ready to join?</p>
+            <p class="mt-3 font-display text-2xl text-gold-light">See how to apply →</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {
+    eventsPreview.length > 0 && (
+      <section class="border-t border-line">
+        <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+          <SectionHeader eyebrow="Calendar" title={events.upcoming.length ? "Upcoming events" : "Recent events"} href="/events" cta="All events" />
+          <div class="mt-14 grid gap-6 md:grid-cols-3">{eventsPreview.map((e) => <EventCard event={e} />)}</div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    news.length > 0 && (
+      <section class="border-t border-line">
+        <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+          <SectionHeader eyebrow="Newsroom" title="Latest from the Chamber" href="/news" cta="All news" />
+          <div class="mt-14 grid gap-6 md:grid-cols-3">{news.slice(0, 3).map((n) => <NewsCard article={n} />)}</div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    gallery.length > 0 && (
+      <section class="border-t border-line">
+        <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+          <SectionHeader eyebrow="Archive" title="Gallery" href="/gallery" cta="Open gallery" />
+          <div class="mt-14 grid gap-6 md:grid-cols-3">
+            {gallery.slice(0, 3).map((a) => (
+              <a href={`/gallery/${a.id}`} class="card card-hover group overflow-hidden" data-reveal>
+                <div class="aspect-[4/3] overflow-hidden">
+                  <Image src={a.data.images[0].src} alt={a.data.images[0].alt} widths={[400, 640]} sizes="(min-width:768px) 33vw, 100vw" class="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                </div>
+                <p class="p-5 font-display text-xl">{a.data.title}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    resources.length > 0 && (
+      <section class="border-t border-line">
+        <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+          <SectionHeader eyebrow="Downloads" title="Circulars & resources" href="/resources" cta="All resources" />
+          <div class="mt-14 grid gap-4">{resources.slice(0, 3).map((r) => <ResourceRow resource={r} />)}</div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Closing CTA -->
+  <section class="grain relative overflow-hidden border-t border-line bg-surface">
+    <div class="relative mx-auto flex max-w-7xl flex-col gap-10 px-5 py-24 md:flex-row md:items-center md:justify-between md:px-8">
+      <div data-reveal>
+        <p class="eyebrow">Join the Chamber</p>
+        <h2 class="mt-4 max-w-2xl text-4xl leading-tight md:text-5xl">Be part of Odisha's cinematic future</h2>
+      </div>
+      <div class="flex flex-wrap gap-3" data-reveal>
+        <a href="/membership#apply" class="btn btn-gold">Apply for membership</a>
+        <a href="/contact" class="btn btn-ghost">Contact the office</a>
+      </div>
+    </div>
+  </section>
+</Base>

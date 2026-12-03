@@ -1,0 +1,45 @@
+---
+import { Image, getImage } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import { formatDate, getGallery } from "@/lib/content";
+
+export async function getStaticPaths() {
+  return (await getGallery()).map((album) => ({ params: { id: album.id }, props: { album } }));
+}
+const { album } = Astro.props;
+const { title, date, description, images } = album.data;
+const full = await Promise.all(images.map((i) => getImage({ src: i.src, width: 1800, format: "webp" })));
+---
+<Base title={title} description={description ?? `Photographs: ${title}`} image={images[0].src}>
+  <section class="mx-auto max-w-7xl px-5 pt-36 pb-24 md:px-8 md:pt-44">
+    <a href="/gallery" class="eyebrow !text-muted hover:!text-gold">← Gallery</a>
+    <h1 class="mt-6 text-4xl md:text-6xl">{title}</h1>
+    {(date || description) && <p class="mt-4 max-w-2xl text-muted">{[date && formatDate(date, { month: "long", year: "numeric" }), description].filter(Boolean).join(" — ")}</p>}
+    <ul class="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3">
+      {images.map((img, i) => (
+        <li class="mb-4 break-inside-avoid">
+          <button type="button" class="lb-open block w-full cursor-zoom-in" data-full={full[i].src} data-alt={img.alt} aria-label={`View larger: ${img.alt}`}>
+            <Image src={img.src} alt={img.alt} widths={[400, 640, 800]} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" class="w-full transition hover:opacity-85" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-black/90">
+    <img id="lb-img" alt="" class="max-h-[88vh] w-auto" />
+    <p id="lb-cap" class="mt-2 text-center text-xs text-muted"></p>
+  </dialog>
+</Base>
+<script>
+  const dlg = document.getElementById("lightbox") as HTMLDialogElement;
+  const img = document.getElementById("lb-img") as HTMLImageElement;
+  const cap = document.getElementById("lb-cap")!;
+  document.querySelectorAll<HTMLButtonElement>(".lb-open").forEach((b) =>
+    b.addEventListener("click", () => {
+      img.src = b.dataset.full!;
+      img.alt = cap.textContent = b.dataset.alt ?? "";
+      dlg.showModal();
+    }),
+  );
+  dlg.addEventListener("click", () => dlg.close());
+</script>

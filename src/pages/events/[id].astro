@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import { formatDate, getEvents } from "@/lib/content";
+
+export async function getStaticPaths() {
+  const { all } = await getEvents();
+  return all.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+const { event } = Astro.props;
+const { title, date, endDate, time, venue, summary, cover, registrationUrl } = event.data;
+const { Content } = await render(event);
+const when = endDate ? `${formatDate(date)} – ${formatDate(endDate)}` : formatDate(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const upcoming = +(endDate ?? date) >= Date.now();
+---
+<Base title={title} description={summary} image={cover}>
+  <article class="mx-auto max-w-4xl px-5 pt-36 pb-24 md:px-8 md:pt-44">
+    <a href="/events" class="eyebrow !text-muted hover:!text-gold">← All events</a>
+    <h1 class="mt-6 text-4xl leading-tight md:text-6xl">{title}</h1>
+    <dl class="mt-8 grid gap-4 border-y border-line py-6 text-sm sm:grid-cols-3">
+      <div><dt class="eyebrow">Date</dt><dd class="mt-2">{when}</dd></div>
+      {time && <div><dt class="eyebrow">Time</dt><dd class="mt-2">{time}</dd></div>}
+      {venue && <div><dt class="eyebrow">Venue</dt><dd class="mt-2">{venue}</dd></div>}
+    </dl>
+    {cover && <Image src={cover} alt="" widths={[640, 960, 1280]} sizes="(min-width:896px) 896px, 100vw" class="mt-10 w-full" loading="eager" />}
+    <div class="prose-cine mt-10"><Content /></div>
+    {upcoming && registrationUrl && <a href={registrationUrl} target="_blank" rel="noopener" class="btn btn-gold mt-10">Register</a>}
+  </article>
+</Base>

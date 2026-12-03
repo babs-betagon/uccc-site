@@ -1,0 +1,44 @@
+[
+  {
+    "id": "producer",
+    "name": "Producer",
+    "summary": "For individuals and banners producing feature films, web series and other screen content in Odisha.",
+    "order": 1
+  },
+  {
+    "id": "distributor",
+    "name": "Distributor",
+    "summary": "For film distribution houses and agents releasing films across Odisha and beyond.",
+    "order": 2
+  },
+  {
+    "id": "exhibitor",
+    "name": "Exhibitor",
+    "summary": "For cinema halls, multiplexes and theatre owners screening films in the state.",
+    "order": 3
+  },
+  {
+    "id": "studio",
+    "name": "Studio",
+    "summary": "For shooting floors, post-production, sound and VFX facilities serving the industry.",
+    "order": 4
+  },
+  {
+    "id": "director",
+    "name": "Director",
+    "summary": "For film directors and creative heads working in Odia cinema.",
+    "order": 5
+  },
+  {
+    "id": "technician",
+    "name": "Technician",
+    "summary": "For cinematographers, editors, sound designers and other craft professionals.",
+    "order": 6
+  },
+  {
+    "id": "artist",
+    "name": "Artist",
+    "summary": "For actors, singers, musicians and performing artists in the film industry.",
+    "order": 7
+  }
+]

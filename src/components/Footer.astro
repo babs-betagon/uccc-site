@@ -1,0 +1,81 @@
+---
+import { site } from "@/data/site";
+
+const columns = [
+  {
+    title: "Chamber",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/leadership", label: "Office Bearers" },
+      { href: "/committee", label: "Committee" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    title: "Membership",
+    links: [
+      { href: "/membership", label: "Categories & Fees" },
+      { href: "/membership#apply", label: "How to Apply" },
+      { href: "/members", label: "Member Directory" },
+    ],
+  },
+  {
+    title: "Newsroom",
+    links: [
+      { href: "/news", label: "News" },
+      { href: "/events", label: "Events" },
+      { href: "/gallery", label: "Gallery" },
+      { href: "/resources", label: "Resources" },
+    ],
+  },
+];
+const { contact, registration } = site;
+const regLine = [registration.type, registration.number].filter(Boolean).join(" · ");
+---
+
+<footer class="border-t border-line bg-surface">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <p class="font-display text-2xl">{site.name}</p>
+      <div class="gold-rule mt-4"></div>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+        A non-profit body representing the producers, distributors, exhibitors and creative professionals of Odisha's film industry.
+      </p>
+      {
+        (contact.email || contact.phone) && (
+          <ul class="mt-6 space-y-1.5 text-sm">
+            {contact.phone && <li><a class="text-fg/85 hover:text-gold" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>}
+            {contact.email && <li><a class="text-fg/85 hover:text-gold" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+          </ul>
+        )
+      }
+      {
+        site.socials.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-4">
+            {site.socials.map((s) => (
+              <li><a href={s.href} rel="noopener" target="_blank" class="eyebrow !text-muted hover:!text-gold">{s.label}</a></li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+    {
+      columns.map((c) => (
+        <div>
+          <p class="eyebrow">{c.title}</p>
+          <ul class="mt-5 space-y-3">
+            {c.links.map((l) => (
+              <li><a href={l.href} class="text-sm text-muted transition-colors hover:text-gold">{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="border-t border-line">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between md:px-8">
+      <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      {regLine && <p>{regLine}</p>}
+    </div>
+  </div>
+</footer>

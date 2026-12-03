@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { getMembers } from "@/lib/content";
+const members = await getMembers();
+const cats = [...new Set(members.map((m) => m.data.category))].sort();
+---
+<Base title="Member Directory" description="The official directory of members of the Utkal Cine Chamber of Commerce.">
+  <PageHeader eyebrow="Directory" title="Faces of the industry" description="Producers, distributors, exhibitors, studios and professionals registered with the Chamber." />
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    {members.length ? (
+      <>
+        <div class="flex flex-col gap-4 md:flex-row md:items-center">
+          <input id="dir-q" type="search" placeholder="Search by name, company or city" aria-label="Search members" class="w-full border border-line bg-surface px-4 py-3 text-sm placeholder:text-muted/60 focus:border-gold focus:outline-none md:max-w-sm" />
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+            <button type="button" data-cat="" aria-pressed="true" class="dir-chip border border-line px-4 py-2 text-xs tracking-[0.14em] uppercase aria-pressed:border-gold aria-pressed:text-gold">All</button>
+            {cats.map((c) => <button type="button" data-cat={c} aria-pressed="false" class="dir-chip border border-line px-4 py-2 text-xs tracking-[0.14em] text-muted uppercase aria-pressed:border-gold aria-pressed:text-gold">{c}</button>)}
+          </div>
+        </div>
+        <ul id="dir-list" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {members.map((m) => (
+            <li data-cat={m.data.category} data-q={[m.data.name, m.data.company, m.data.city, m.data.profession].filter(Boolean).join(" ").toLowerCase()} class="card flex items-center gap-4 p-5">
+              {m.data.photo ? <Image src={m.data.photo} alt="" width={56} height={56} class="size-14 shrink-0 object-cover" /> : <span aria-hidden="true" class="flex size-14 shrink-0 items-center justify-center border border-hairline font-display text-lg text-gold/70">{m.data.name[0]}</span>}
+              <div class="min-w-0">
+                <p class="truncate font-display text-lg">{m.data.website ? <a href={m.data.website} rel="noopener" target="_blank" class="hover:text-gold">{m.data.name}</a> : m.data.name}</p>
+                <p class="truncate text-xs text-muted">{[m.data.profession ?? m.data.category, m.data.company, m.data.city].filter(Boolean).join(" · ")}</p>
+                {m.data.membershipNo && <p class="mt-1 text-[0.65rem] tracking-[0.16em] text-gold/80 uppercase">No. {m.data.membershipNo}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p id="dir-empty" hidden class="mt-10 text-sm text-muted">No members match your search.</p>
+      </>
+    ) : (
+      <EmptyState title="The directory is being compiled" description="Verified members of the Chamber will be listed here.">
+        <a href="/membership" class="btn btn-ghost mt-8">Become a member</a>
+      </EmptyState>
+    )}
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById("dir-q") as HTMLInputElement | null;
+  if (q) {
+    const items = [...document.querySelectorAll<HTMLLIElement>("#dir-list > li")];
+    const chips = [...document.querySelectorAll<HTMLButtonElement>(".dir-chip")];
+    const empty = document.getElementById("dir-empty")!;
+    let cat = "";
+    const apply = () => {
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+      for (const li of items) {
+        const ok = (!cat || li.dataset.cat === cat) && (!term || li.dataset.q!.includes(term));
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      empty.hidden = shown > 0;
+    };
+    q.addEventListener("input", apply);
+    chips.forEach((c) =>
+      c.addEventListener("click", () => {
+        cat = c.dataset.cat ?? "";
+        chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+        apply();
+      }),
+    );
+  }
+</script>

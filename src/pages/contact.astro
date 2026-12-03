@@ -1,0 +1,37 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import ContactForm from "@/components/ContactForm.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { site } from "@/data/site";
+const c = site.contact;
+const items = [
+  c.address && { label: "Office", value: c.address, href: undefined },
+  c.phone && { label: "Phone", value: c.phone, href: `tel:${c.phone.replace(/\s/g, "")}` },
+  c.whatsapp && { label: "WhatsApp", value: "Message the office", href: `https://wa.me/${c.whatsapp}` },
+  c.email && { label: "Email", value: c.email, href: `mailto:${c.email}` },
+  c.hours && { label: "Office hours", value: c.hours, href: undefined },
+].filter(Boolean) as { label: string; value: string; href?: string }[];
+const hasForm = Boolean(site.formEndpoint || c.email);
+---
+<Base title="Contact" description="Contact the office of the Utkal Cine Chamber of Commerce.">
+  <PageHeader eyebrow="Contact" title="Reach the Chamber office" description="For membership, title registration, disputes, events or media enquiries." />
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    {items.length === 0 && !hasForm ? (
+      <EmptyState title="Contact details will be published shortly" description="The Chamber's office address, phone and email will appear here." />
+    ) : (
+      <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+        <ul class="space-y-6">
+          {items.map((i) => (
+            <li class="border-l border-hairline pl-6">
+              <p class="eyebrow">{i.label}</p>
+              {i.href ? <a href={i.href} class="mt-2 block font-display text-xl hover:text-gold" target={i.href.startsWith("http") ? "_blank" : undefined}>{i.value}</a> : <p class="mt-2 font-display text-xl whitespace-pre-line">{i.value}</p>}
+            </li>
+          ))}
+        </ul>
+        {hasForm && <ContactForm />}
+      </div>
+    )}
+    {c.mapEmbedUrl && <iframe src={c.mapEmbedUrl} title="Chamber office on the map" loading="lazy" class="mt-16 h-96 w-full border border-line grayscale invert-[0.9]" referrerpolicy="no-referrer-when-downgrade"></iframe>}
+  </section>
+</Base>

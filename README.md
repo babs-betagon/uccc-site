@@ -39,17 +39,19 @@ Example `people.json` entry:
 { "id": "president", "name": "Full Name", "designation": "President", "group": "office-bearer", "order": 1, "photo": "./img/president.jpg" }
 ```
 
-## Deploying to Hostinger
+## Deploying (GitHub → Vercel → uccc.in)
 
-`npm run build`, then upload the **contents** of `dist/` to `public_html/`. Or connect this repo in hPanel → Git and set it to auto-deploy.
-`public/.htaccess` takes care of:
+Every change goes live the same way:
 
-- HTTPS and redirecting www to the bare domain
-- the 404 page
-- gzip compression
-- caching: build assets are kept for a year
-- security headers
-- redirects for old V1 URLs (`/login`, `/register`, `/admin`, …)
+1. **GitHub:** push to `main` on `babs-betagon/uccc-site`.
+2. **Vercel:** it builds the site automatically (project `uccc-site`). If the build fails, the live site stays on the last good version.
+3. **uccc.in:** the new build goes live within a minute or two. `www.uccc.in` redirects to `uccc.in`.
+
+A branch or pull request other than `main` gets its own preview URL on Vercel, which is a handy way to check changes before merging.
+
+The DNS is managed in Hostinger (hPanel → Domains → uccc.in → DNS):
+`@` A → `216.198.79.1` and `64.29.17.1`, `www` CNAME → `9ab86411f897b262.vercel-dns-017.com`.
+Redirects, caching and security headers live in `vercel.json`.
 
 ## Roadmap
 

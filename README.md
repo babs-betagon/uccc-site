@@ -81,6 +81,13 @@ supabase functions deploy razorpay-webhook --no-verify-jwt
 Secrets (Supabase → Edge Functions → Secrets): `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET`, optionally `ALLOWED_ORIGINS` (default `https://uccc.in`).
 
 Every submitted application is also copied to the office Google Sheet, with one tab per form, and its documents are copied to the Drive folder "UCCC Application Documents". The copy is best effort: if the sheet is unreachable, the application is still saved, and `applications.sheet_synced_at` stays empty so the office can spot it. The Apps Script setup steps are at the top of `integrations/google-sheet/Code.gs`.
+
+Live wiring (December 2026):
+- Sheet: [UCCC Online Applications](https://docs.google.com/spreadsheets/d/1k-4LFDqiCTglV3q5roTGMNm5e1j4dJGiZcySmpsc2XM/edit), owned by mohantybabs@gmail.com
+- Apps Script project "UCCC Applications to Sheet", bound to the sheet, web app deployment version 1
+- Web app URL (the value of `SHEETS_WEBHOOK_URL`): `https://script.google.com/macros/s/AKfycbysgwkUrV6DkcoT7SkcoDlr_u5fcrBt8zk9Ua_TLHPJFvjdE2NJV2p4i8lfso-YYV-pbA/exec`
+- `SHEETS_WEBHOOK_SECRET` lives only in the script's properties and in Supabase secrets, never in this repo. To see it again, run `setup` in the script editor.
+- To update the script: change `Code.gs` here first, paste it into the editor, then use **Deploy → Manage deployments → Edit → New version**, which keeps the same URL.
 Fees are rows in `public.application_fees` (`amount_paise`, where `null` means the office confirms the fee and there is no online payment).
 
 Security model: the website holds only the publishable key. The tables have RLS with no public policies, and the bucket has no public policies. All writes go through the `applications` function, which validates every field, issues one-time signed upload URLs and verifies Razorpay signatures. Office staff view applications and documents in the Supabase dashboard (Table Editor → `applications`, Storage → `application-files`).

@@ -64,6 +64,7 @@ Applicants apply at `/apply`: U.C.C.C. title registration, O.F.P.A. Odia title r
 | Database tables, fee table, private documents bucket | `supabase/migrations/` |
 | Submission, upload and payment API | `supabase/functions/applications/index.ts` |
 | Razorpay webhook | `supabase/functions/razorpay-webhook/index.ts` |
+| Office Google Sheet ("UCCC Online Applications") and Drive copies of documents | `integrations/google-sheet/Code.gs` (Apps Script bound to the sheet) |
 | Supabase project | `uccc-site`, ref `zivsvyezesizeoolbpju` (Mumbai), in "The Startup Launch Studio" organisation |
 
 **Rule: every backend change is committed here first, then deployed.** The repo is the record of what runs in Supabase.
@@ -77,7 +78,9 @@ supabase functions deploy applications --no-verify-jwt
 supabase functions deploy razorpay-webhook --no-verify-jwt
 ```
 
-Secrets (Supabase → Edge Functions → Secrets): `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, optionally `ALLOWED_ORIGINS` (default `https://uccc.in`).
+Secrets (Supabase → Edge Functions → Secrets): `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET`, optionally `ALLOWED_ORIGINS` (default `https://uccc.in`).
+
+Every submitted application is also copied to the office Google Sheet, with one tab per form, and its documents are copied to the Drive folder "UCCC Application Documents". The copy is best effort: if the sheet is unreachable, the application is still saved, and `applications.sheet_synced_at` stays empty so the office can spot it. The Apps Script setup steps are at the top of `integrations/google-sheet/Code.gs`.
 Fees are rows in `public.application_fees` (`amount_paise`, where `null` means the office confirms the fee and there is no online payment).
 
 Security model: the website holds only the publishable key. The tables have RLS with no public policies, and the bucket has no public policies. All writes go through the `applications` function, which validates every field, issues one-time signed upload URLs and verifies Razorpay signatures. Office staff view applications and documents in the Supabase dashboard (Table Editor → `applications`, Storage → `application-files`).

@@ -6,7 +6,8 @@
 // POST { action: "pay",     id, token }       → creates (or reuses) a Razorpay order for the fee
 // POST { action: "verify",  id, token, razorpay_order_id, razorpay_payment_id, razorpay_signature } → marks paid
 //
-// Secrets (set in Supabase → Edge Functions → Secrets): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, ALLOWED_ORIGINS (comma-separated).
+// Secrets (set in Supabase → Edge Functions → Secrets): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, ALLOWED_ORIGINS (comma-separated),
+// SHEETS_WEBHOOK_URL + SHEETS_WEBHOOK_SECRET (office Google Sheet, see integrations/google-sheet/Code.gs).
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import formsDoc from "./forms.json" with { type: "json" };
 
@@ -34,6 +35,47 @@ function cors(origin: string | null) {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     Vary: "Origin",
   };
+}
+
+// ---- Office Google Sheet (best effort: never blocks or fails the applicant's request) ----
+const SHEET_URL = Deno.env.get("SHEETS_WEBHOOK_URL");
+const SHEET_SECRET = Deno.env.get("SHEETS_WEBHOOK_SECRET");
+
+async function postSheet(payload: Record<string, unknown>) {
+  if (!SHEET_URL || !SHEET_SECRET) return false;
+  const res = await fetch(SHEET_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, secret: SHEET_SECRET }), redirect: "follow" });
+  const out = await res.json().catch(() => ({}));
+  if (!out.ok) console.error("sheet sync failed", res.status, out.error);
+  return out.ok === true;
+}
+
+// deno-lint-ignore no-explicit-any
+async function syncToSheet(app: any) {
+  const form = FORMS.get(app.kind)!;
+  const labels = new Map(form.sections.flatMap((s) => s.fields).map((f) => [f.name, f]));
+  const fields: Record<string, string> = {};
+  for (const [name, f] of labels) {
+    if (f.type === "file") continue;
+    const v = app.data[name];
+    if (v !== undefined && v !== null && v !== "") fields[f.label] = String(v);
+  }
+  const files = [];
+  for (const f of app.files as { field: string; name: string; path: string }[]) {
+    const { data } = await db.storage.from(BUCKET).createSignedUrl(f.path, 900);
+    if (data?.signedUrl) files.push({ label: labels.get(f.field)?.label ?? f.field, name: f.name, url: data.signedUrl });
+  }
+  const ok = await postSheet({
+    action: "submitted", ref: app.ref, kind: app.kind, submitted_at: app.submitted_at, fee_paise: app.fee_paise,
+    payment_status: app.payment_status, fields, files, declarations_count: form.declarations.length + 1,
+  });
+  if (ok) await db.from("applications").update({ sheet_synced_at: new Date().toISOString() }).eq("id", app.id);
+}
+
+function inBackground(p: Promise<unknown>) {
+  const task = p.catch((e) => console.error("background task failed", e));
+  // deno-lint-ignore no-explicit-any
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(task);
 }
 
 class HttpError extends Error { constructor(public status: number, msg: string) { super(msg); } }
@@ -153,8 +195,10 @@ async function confirm(body: Record<string, unknown>) {
       const { data } = await db.storage.from(BUCKET).list(dir, { search: name });
       if (!data?.some((o) => o.name === name)) throw new HttpError(409, "A document did not finish uploading. Please try again.");
     }
-    const { error } = await db.from("applications").update({ status: "submitted", submitted_at: new Date().toISOString() }).eq("id", app.id);
+    const submittedAt = new Date().toISOString();
+    const { error } = await db.from("applications").update({ status: "submitted", submitted_at: submittedAt }).eq("id", app.id);
     if (error) throw error;
+    inBackground(syncToSheet({ ...app, status: "submitted", submitted_at: submittedAt }));
   }
   return { ref: app.ref, fee_paise: app.fee_paise, payment_status: app.payment_status };
 }
@@ -195,7 +239,9 @@ async function verify(body: Record<string, unknown>) {
   if (orderId !== app.razorpay_order_id) throw new HttpError(400, "Order mismatch");
   if (!safeEqual(await hmac(secret, `${orderId}|${paymentId}`), signature)) throw new HttpError(400, "Payment could not be verified");
   if (app.payment_status !== "paid") {
-    await db.from("applications").update({ payment_status: "paid", razorpay_payment_id: paymentId, paid_at: new Date().toISOString() }).eq("id", app.id);
+    const paidAt = new Date().toISOString();
+    await db.from("applications").update({ payment_status: "paid", razorpay_payment_id: paymentId, paid_at: paidAt }).eq("id", app.id);
+    inBackground(postSheet({ action: "payment", ref: app.ref, payment_status: "paid", payment_id: paymentId, paid_at: paidAt }));
   }
   return { ref: app.ref, payment_status: "paid" };
 }

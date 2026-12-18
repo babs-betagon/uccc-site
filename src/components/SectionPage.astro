@@ -4,12 +4,16 @@ import PageHeader from "@/components/PageHeader.astro";
 import PersonCard from "@/components/PersonCard.astro";
 import { getMembershipCategories, getPeople } from "@/lib/content";
 
-interface Props { body: "ofpa" | "ofds"; title: string; eyebrow: string; description: string; source: string }
-const { body, title, eyebrow, description, source } = Astro.props;
+interface Props { body: "ofpa" | "ofds"; title: string; eyebrow: string; description: string; source: string; actions?: { href: string; label: string }[] }
+const { body, title, eyebrow, description, source, actions = [] } = Astro.props;
 const [types, bearers] = await Promise.all([getMembershipCategories(body), getPeople(body, "office-bearer")]);
 ---
 <Base title={title} description={description}>
-  <PageHeader eyebrow={eyebrow} title={title} description={description} />
+  <PageHeader eyebrow={eyebrow} title={title} description={description}>
+    {actions.length > 0 && (
+      <div class="mt-8 flex flex-wrap gap-3">{actions.map((a, i) => <a href={a.href} class:list={["btn", i === 0 ? "btn-gold" : "btn-ghost"]}>{a.label}</a>)}</div>
+    )}
+  </PageHeader>
 
   <section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
     <p class="eyebrow">Membership</p>

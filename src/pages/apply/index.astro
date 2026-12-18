@@ -1,0 +1,60 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import forms from "@/data/forms.json";
+
+const groups = [
+  { title: "Register a title", kinds: ["uccc_title", "ofpa_title"], note: "Members registering the title of a forthcoming picture. Odia films go through the Producers' Association, which also needs the notarised affidavit." },
+  { title: "Apply for membership", kinds: ["ofpa_membership", "ofds_membership"], note: "Producers join through O.F.P.A.; distributors through O.F.D.S. Both need a proposer and a seconder who are existing members." },
+];
+const byKind = new Map(forms.forms.map((f) => [f.kind, f]));
+const steps = [
+  ["Fill the form online", "Every printed field, declaration and undertaking, in one guided form. Your progress is saved on this device as you type."],
+  ["Upload documents", "Attach PDFs or clear photos. Files go straight to the Chamber's private storage."],
+  ["Pay the fee", "Where a fee applies, pay securely online through Razorpay: UPI, cards, net banking."],
+  ["Get your reference", "You receive a reference number and a printable copy instantly. The office reviews and contacts you."],
+];
+---
+<Base title="Apply Online" description="Apply online for title registration and membership of the Utkal Cine Chamber of Commerce, O.F.P.A. and O.F.D.S.">
+  <PageHeader eyebrow="Online services" title="Apply online" description="Title registration and membership applications, without visiting the office. Fill the form, upload your documents and pay, all in one go." />
+
+  <section class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+    {groups.map((g, gi) => (
+      <div class:list={[gi > 0 && "mt-20"]}>
+        <h2 class="text-3xl md:text-4xl">{g.title}</h2>
+        <p class="mt-3 max-w-3xl text-muted">{g.note}</p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          {g.kinds.map((k) => {
+            const f = byKind.get(k)!;
+            const docs = f.sections.flatMap((s) => s.fields).filter((x) => x.type === "file" && x.required && !("showIf" in x)).length;
+            return (
+              <a href={`/apply/${f.slug}`} class="card card-hover group flex flex-col p-8" data-reveal>
+                <p class="eyebrow">{f.eyebrow}</p>
+                <h3 class="mt-4 text-2xl leading-snug transition-colors group-hover:text-gold">{f.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{f.summary}</p>
+                <p class="mt-5 mb-8 text-xs text-muted">{docs} required document{docs === 1 ? "" : "s"} · {f.declarations.length} declarations</p>
+                <span class="btn btn-gold mt-auto self-start">Start application →</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="border-t border-line bg-surface/40">
+    <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <p class="eyebrow">How it works</p>
+      <ol class="mt-8 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-4">
+        {steps.map(([t, c], i) => (
+          <li class="bg-ink p-7">
+            <p class="font-display text-4xl text-gold">{String(i + 1).padStart(2, "0")}</p>
+            <p class="mt-5 font-display text-xl">{t}</p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{c}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 text-sm text-muted">Prefer paper? Printed forms are still accepted at the Chamber office. Read how we handle your data in the <a href="/privacy" class="text-gold underline underline-offset-2">Privacy Notice</a>.</p>
+    </div>
+  </section>
+</Base>

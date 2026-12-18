@@ -5,7 +5,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "sync-forms": "node scripts/sync-forms.mjs",
+    "prebuild": "node scripts/sync-forms.mjs --check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

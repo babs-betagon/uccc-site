@@ -10,6 +10,8 @@ related:
   - { href: "/documents", label: "Forms & Bye-Laws" }
 ---
 
+<p class="not-prose !mt-0 mb-10 flex flex-wrap gap-3"><a href="/apply/title-registration" class="btn btn-gold !no-underline !text-ink">Apply online — U.C.C.C.</a><a href="/apply/odia-title-registration" class="btn btn-ghost !no-underline !text-fg">Odia film — O.F.P.A.</a></p>
+
 Title registration is one of the Chamber's core functions. Registering a title records your claim to it within the industry and protects it from being used by another member.
 
 ## What can be registered
@@ -25,8 +27,8 @@ Title registration is open to Chamber members. A registered title is also the ro
 
 ## How it works
 
-1. **Get the form.** Collect the title registration form from the Chamber office.
-2. **Submit with the fee.** Submit the completed form together with the registration fee. Fees are fixed by the Executive Committee from time to time.
+1. **Apply online.** Fill in the [online application](/apply/title-registration) and upload the synopsis and the writer's consent letter. For Odia films, use the [O.F.P.A. application](/apply/odia-title-registration), which also needs the notarised affidavit and undertaking.
+2. **Pay the fee.** Pay the registration fee online (₹3,000 for U.C.C.C. title registration). Fees are fixed by the Executive Committee from time to time.
 3. **Registration.** The office checks the title and records it in the member's name.
 4. **Renew every year.** Registered titles must be renewed annually, with the renewal fee set by the Executive Committee.
 

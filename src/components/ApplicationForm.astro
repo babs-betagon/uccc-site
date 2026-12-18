@@ -1,0 +1,410 @@
+---
+import forms from "@/data/forms.json";
+import { site } from "@/data/site";
+
+type Field = {
+  name: string; label: string; type: string; required?: boolean; options?: string[]; help?: string;
+  rows?: number; min?: number; max?: number; pattern?: string; accept?: string;
+  showIf?: { field: string; equals?: string; in?: string[] };
+};
+interface Props { kind: string }
+const form = forms.forms.find((f) => f.kind === Astro.props.kind)!;
+const consent = forms.consent;
+
+const input = "mt-2 w-full border border-line bg-ink px-4 py-3 text-[0.95rem] text-fg placeholder:text-muted/50 focus:border-gold focus:outline-none disabled:opacity-40";
+const showAttrs = (f: Field) =>
+  f.showIf ? { "data-show-field": f.showIf.field, "data-show-values": JSON.stringify(f.showIf.in ?? [f.showIf.equals]) } : {};
+const accept = (f: Field) => (f.accept === "image" ? "image/jpeg,image/png,image/webp" : "application/pdf,image/jpeg,image/png,image/webp");
+const wide = (f: Field) => f.type === "textarea" || f.type === "radio" || f.type === "file";
+---
+
+<div class="apply-shell grid gap-12 lg:grid-cols-[1fr_19rem]">
+  <form id="app-form" data-kind={form.kind} data-endpoint={site.applications.endpoint} data-key={site.applications.publishableKey} novalidate class="space-y-10">
+    {
+      form.sections.map((section, si) => (
+        <fieldset class="card p-6 md:p-8">
+          <legend class="sr-only">{section.title}</legend>
+          <p class="eyebrow">Step {si + 1}</p>
+          <h2 class="mt-2 text-2xl md:text-3xl">{section.title}</h2>
+          {"description" in section && section.description && <p class="mt-2 text-sm text-muted">{section.description}</p>}
+          <div class="mt-6 grid gap-x-6 gap-y-5 md:grid-cols-2">
+            {(section.fields as Field[]).map((f) => (
+              <div class:list={["field", wide(f) && "md:col-span-2"]} data-field={f.name} {...showAttrs(f)} hidden={!!f.showIf}>
+                {f.type === "radio" ? (
+                  <fieldset>
+                    <legend class="text-xs tracking-[0.12em] text-muted uppercase">{f.label}{f.required && <span class="text-gold"> *</span>}</legend>
+                    <div class="mt-3 flex flex-wrap gap-3">
+                      {f.options!.map((o) => (
+                        <label class="flex cursor-pointer items-center gap-2.5 border border-line px-4 py-2.5 text-sm has-[:checked]:border-gold has-[:checked]:text-gold">
+                          <input type="radio" name={f.name} value={o} required={f.required} class="accent-[#d4af37]" />
+                          {o}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                ) : f.type === "file" ? (
+                  <div>
+                    <span class="text-xs tracking-[0.12em] text-muted uppercase">{f.label}{f.required && <span class="text-gold"> *</span>}</span>
+                    <label class="file-drop mt-2 flex cursor-pointer items-center gap-4 border border-dashed border-line bg-ink px-4 py-4 transition-colors hover:border-gold">
+                      <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center border border-hairline text-gold">↑</span>
+                      <span class="min-w-0 flex-1">
+                        <span class="file-name block truncate text-sm text-fg/85">Choose a file</span>
+                        <span class="block text-xs text-muted">{f.accept === "image" ? "JPG or PNG" : "PDF, JPG or PNG"} · max 5 MB</span>
+                      </span>
+                      <input type="file" name={f.name} accept={accept(f)} required={f.required} class="sr-only" />
+                    </label>
+                  </div>
+                ) : (
+                  <label class="block">
+                    <span class="text-xs tracking-[0.12em] text-muted uppercase">{f.label}{f.required && <span class="text-gold"> *</span>}</span>
+                    {f.type === "textarea" ? (
+                      <textarea name={f.name} rows={f.rows ?? 3} required={f.required} maxlength="4000" class={input} />
+                    ) : f.type === "select" ? (
+                      <select name={f.name} required={f.required} class={input}>
+                        <option value="">Select…</option>
+                        {f.options!.map((o) => <option>{o}</option>)}
+                      </select>
+                    ) : (
+                      <input
+                        name={f.name}
+                        type={f.type}
+                        required={f.required}
+                        min={f.min}
+                        max={f.max}
+                        pattern={f.pattern}
+                        maxlength={f.type === "number" ? undefined : 300}
+                        inputmode={f.type === "tel" ? "tel" : f.pattern === "[0-9]{6}" ? "numeric" : undefined}
+                        autocomplete={f.type === "email" ? "email" : f.type === "tel" ? "tel" : undefined}
+                        class={input}
+                      />
+                    )}
+                  </label>
+                )}
+                {f.help && <p class="mt-1.5 text-xs leading-relaxed text-muted">{f.help}</p>}
+                <p class="field-error mt-1.5 hidden text-xs text-red-400" role="alert"></p>
+              </div>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+
+    <fieldset class="card p-6 md:p-8">
+      <legend class="sr-only">Declarations</legend>
+      <p class="eyebrow">Step {form.sections.length + 1}</p>
+      <h2 class="mt-2 text-2xl md:text-3xl">Declarations</h2>
+      <p class="mt-2 text-sm text-muted">Tick each statement to confirm. These carry the same weight as signing the printed form.</p>
+      <div class="mt-6 space-y-3">
+        {
+          [...form.declarations, consent].map((d) => (
+            <label class="field flex cursor-pointer gap-4 border border-line p-4 text-sm leading-relaxed text-fg/85 has-[:checked]:border-hairline has-[:checked]:bg-gold/5" data-field={d.name}>
+              <input type="checkbox" name={d.name} required class="mt-1 size-4 shrink-0 accent-[#d4af37]" />
+              <span>
+                {d.text}
+                {d.name === consent.name && <> <a href="/privacy" target="_blank" class="text-gold underline underline-offset-2">Privacy Notice</a></>}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+    </fieldset>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button type="submit" class="btn btn-gold">Submit application</button>
+      <p id="form-status" class="text-sm text-muted" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+    <div class="card p-6">
+      <p class="eyebrow">Addressed to</p>
+      <p class="mt-3 text-sm leading-relaxed">{form.addressedTo}</p>
+    </div>
+    <div class="card p-6">
+      <p class="eyebrow">Please note</p>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+        {form.notes.map((n) => <li class="flex gap-3"><span class="text-gold">—</span><span>{n}</span></li>)}
+      </ul>
+      {"templates" in form && form.templates && (
+        <div class="mt-5 space-y-2 border-t border-line pt-5">
+          {(form.templates as { href: string; label: string }[]).map((t) => <a href={t.href} target="_blank" class="block text-sm text-gold hover:underline">{t.label} ↗</a>)}
+        </div>
+      )}
+    </div>
+  </aside>
+</div>
+
+<!-- Result panel (shown after submission). Also the printable copy of the application. -->
+<section id="app-result" hidden class="print-area">
+  <div class="card p-6 md:p-10">
+    <p class="eyebrow print:!text-black">Application received</p>
+    <h2 class="mt-3 text-3xl md:text-4xl print:!text-black">Reference <span id="res-ref" class="text-gold-light print:!text-black"></span></h2>
+    <p id="res-intro" class="mt-4 max-w-2xl text-muted print:!text-black">Keep this reference number. The Chamber office will review your application and contact you by phone or email.</p>
+
+    <div id="pay-box" hidden class="mt-8 border border-hairline bg-gold/5 p-6 print:hidden">
+      <p class="eyebrow">Fee</p>
+      <p class="mt-2 font-display text-3xl text-gold-light" id="pay-amount"></p>
+      <p class="mt-2 text-sm text-muted">Pay securely by UPI, card, net banking or wallet through Razorpay.</p>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <button id="pay-btn" type="button" class="btn btn-gold">Pay now</button>
+        <p id="pay-status" class="text-sm text-muted" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <p id="paid-badge" hidden class="mt-8 inline-block border border-gold px-4 py-2 text-sm text-gold print:!border-black print:!text-black">Fee paid ✓</p>
+
+    <div class="mt-10 flex flex-wrap gap-3 print:hidden">
+      <button type="button" onclick="window.print()" class="btn btn-ghost">Print / save as PDF</button>
+      <a href="/apply" class="btn btn-ghost">Other applications</a>
+    </div>
+
+    <div class="mt-12 border-t border-line pt-8 print:!border-black">
+      <p class="eyebrow print:!text-black">{form.title}</p>
+      <p class="mt-1 text-xs text-muted print:!text-black">Submitted <span id="res-date"></span> · {form.addressedTo}</p>
+      <dl id="res-summary" class="mt-6 grid gap-x-8 gap-y-4 text-sm md:grid-cols-2"></dl>
+    </div>
+  </div>
+</section>
+
+<script>
+  type StartRes = { id: string; ref: string; token: string; uploads: { field: string; signedUrl: string }[]; fee_paise: number | null };
+  declare global { interface Window { Razorpay?: any } }
+
+  const form = document.getElementById("app-form") as HTMLFormElement;
+  const status = document.getElementById("form-status")!;
+  const endpoint = form.dataset.endpoint!;
+  const key = form.dataset.key!;
+  const kind = form.dataset.kind!;
+  const MAX = 5 * 1024 * 1024;
+  const OK_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
+  const draftKey = `uccc-draft-${kind}`;
+
+  const api = async (body: object) => {
+    const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", apikey: key }, body: JSON.stringify(body) });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(json.error || "Something went wrong. Please try again."), { status: res.status });
+    return json;
+  };
+
+  // ---- conditional fields -------------------------------------------------
+  const conditional = [...form.querySelectorAll<HTMLElement>("[data-show-field]")];
+  const valueOf = (name: string) => {
+    const els = form.elements.namedItem(name);
+    if (els instanceof RadioNodeList) return els.value;
+    return (els as HTMLInputElement | null)?.value ?? "";
+  };
+  const applyConditions = () => {
+    for (const el of conditional) {
+      const show = (JSON.parse(el.dataset.showValues!) as string[]).includes(valueOf(el.dataset.showField!));
+      el.hidden = !show;
+      el.querySelectorAll<HTMLInputElement>("input, select, textarea").forEach((i) => (i.disabled = !show));
+    }
+  };
+  form.addEventListener("change", applyConditions);
+  applyConditions();
+
+  // ---- file pickers -------------------------------------------------------
+  form.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((inp) => {
+    inp.addEventListener("change", () => {
+      const f = inp.files?.[0];
+      const label = inp.closest(".file-drop")!;
+      label.querySelector(".file-name")!.textContent = f ? `${f.name} · ${(f.size / 1048576).toFixed(1)} MB` : "Choose a file";
+      label.classList.toggle("!border-gold", !!f);
+    });
+  });
+
+  // ---- draft autosave (text fields only; files and declarations are never stored) ----
+  try {
+    const saved = JSON.parse(localStorage.getItem(draftKey) || "{}");
+    for (const [k, v] of Object.entries(saved)) {
+      const el = form.elements.namedItem(k);
+      if (el instanceof RadioNodeList) el.value = String(v);
+      else if (el && "value" in el && (el as HTMLInputElement).type !== "file" && (el as HTMLInputElement).type !== "checkbox") (el as HTMLInputElement).value = String(v);
+    }
+    applyConditions();
+  } catch {}
+  form.addEventListener("input", () => {
+    try {
+      const o: Record<string, string> = {};
+      for (const el of form.elements as unknown as HTMLInputElement[]) {
+        if (!el.name || el.type === "file" || el.type === "checkbox" || el.name === "website") continue;
+        if (el.type === "radio") { if (el.checked) o[el.name] = el.value; continue; }
+        if (el.value) o[el.name] = el.value;
+      }
+      localStorage.setItem(draftKey, JSON.stringify(o));
+    } catch {}
+  });
+
+  // ---- validation ---------------------------------------------------------
+  const setError = (name: string, msg: string) => {
+    const box = form.querySelector<HTMLElement>(`[data-field="${name}"] .field-error`);
+    if (box) { box.textContent = msg; box.classList.toggle("hidden", !msg); }
+  };
+  const validate = () => {
+    let first: HTMLElement | null = null;
+    form.querySelectorAll<HTMLElement>(".field-error").forEach((e) => e.classList.add("hidden"));
+    for (const el of form.elements as unknown as HTMLInputElement[]) {
+      if (!el.name || el.disabled || el.name === "website") continue;
+      let msg = "";
+      if (el.type === "file") {
+        const f = el.files?.[0];
+        if (!f && el.required) msg = "Please attach this document.";
+        else if (f && !OK_TYPES.includes(f.type)) msg = "Use a PDF, JPG or PNG file.";
+        else if (f && f.size > MAX) msg = "This file is over 5 MB. Please compress it.";
+      } else if (!el.checkValidity()) {
+        msg = el.type === "checkbox" ? "Please confirm this declaration." : el.validity.valueMissing ? "This field is required." : "Please check this value.";
+      }
+      if (msg) {
+        const name = el.closest<HTMLElement>("[data-field]")?.dataset.field ?? el.name;
+        setError(name, msg);
+        first ??= el;
+      }
+    }
+    if (first) { (first.closest("[data-field]") ?? first).scrollIntoView({ behavior: "smooth", block: "center" }); first.focus({ preventScroll: true }); }
+    return !first;
+  };
+
+  // ---- summary for the printable copy -------------------------------------
+  const buildSummary = (ref: string) => {
+    const dl = document.getElementById("res-summary")!;
+    dl.innerHTML = "";
+    const add = (k: string, v: string) => {
+      const div = document.createElement("div");
+      div.className = "border-b border-line pb-3 print:!border-black/20";
+      const dt = document.createElement("dt"); dt.className = "text-xs tracking-[0.1em] text-muted uppercase print:!text-black/60"; dt.textContent = k;
+      const dd = document.createElement("dd"); dd.className = "mt-1 whitespace-pre-line print:!text-black"; dd.textContent = v;
+      div.append(dt, dd); dl.append(div);
+    };
+    add("Reference", ref);
+    form.querySelectorAll<HTMLElement>(".field[data-field]").forEach((wrap) => {
+      if (wrap.hidden) return;
+      const inp = wrap.querySelector<HTMLInputElement>("input, select, textarea");
+      if (!inp || inp.type === "checkbox") return;
+      const label = (wrap.querySelector("legend, span")?.textContent ?? inp.name).replace(/\s\*$/, "").trim();
+      let v = "";
+      if (inp.type === "file") v = inp.files?.[0]?.name ? `Uploaded: ${inp.files[0].name}` : "";
+      else if (inp.type === "radio") v = valueOf(inp.name);
+      else v = inp.value;
+      if (v) add(label, v);
+    });
+    const n = form.querySelectorAll('input[type="checkbox"]:checked').length;
+    add("Declarations", `${n} declarations accepted electronically`);
+    document.getElementById("res-date")!.textContent = new Date().toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" });
+  };
+
+  // ---- payment ------------------------------------------------------------
+  let session: StartRes | null = null;
+  const payBtn = document.getElementById("pay-btn") as HTMLButtonElement;
+  const payStatus = document.getElementById("pay-status")!;
+  const loadRazorpay = () =>
+    new Promise<void>((resolve, reject) => {
+      if (window.Razorpay) return resolve();
+      const s = document.createElement("script");
+      s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("Could not load the payment window. Check your connection and try again."));
+      document.head.append(s);
+    });
+  const markPaid = () => {
+    document.getElementById("pay-box")!.hidden = true;
+    document.getElementById("paid-badge")!.hidden = false;
+  };
+  payBtn.addEventListener("click", async () => {
+    if (!session) return;
+    payBtn.disabled = true;
+    payStatus.textContent = "Opening secure payment…";
+    try {
+      const order = await api({ action: "pay", id: session.id, token: session.token });
+      if (order.already_paid) { markPaid(); payStatus.textContent = ""; return; }
+      await loadRazorpay();
+      const rzp = new window.Razorpay({
+        key: order.key_id,
+        order_id: order.order_id,
+        amount: order.amount,
+        currency: "INR",
+        name: "Utkal Cine Chamber of Commerce",
+        description: `Application ${order.ref}`,
+        image: "/icon-192.png",
+        prefill: { name: order.name, email: order.email, contact: order.phone },
+        notes: { ref: order.ref },
+        theme: { color: "#d4af37" },
+        handler: async (r: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
+          payStatus.textContent = "Confirming payment…";
+          try {
+            await api({ action: "verify", id: session!.id, token: session!.token, ...r });
+            markPaid();
+            payStatus.textContent = "";
+          } catch (e) {
+            payStatus.textContent = `Payment received but not yet confirmed. Quote your reference to the office if this persists. (${(e as Error).message})`;
+          }
+        },
+        modal: { ondismiss: () => { payBtn.disabled = false; payStatus.textContent = "Payment not completed. You can try again."; } },
+      });
+      rzp.open();
+    } catch (e) {
+      payBtn.disabled = false;
+      payStatus.textContent = (e as Error).message;
+    }
+  });
+
+  // ---- submit -------------------------------------------------------------
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validate()) { status.textContent = "Please complete the highlighted fields."; return; }
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    btn.disabled = true;
+
+    const fields: Record<string, string | boolean> = {};
+    const files: { field: string; name: string; type: string; size: number }[] = [];
+    const blobs = new Map<string, File>();
+    for (const el of form.elements as unknown as HTMLInputElement[]) {
+      if (!el.name || el.disabled) continue;
+      if (el.type === "file") { const f = el.files?.[0]; if (f) { files.push({ field: el.name, name: f.name, type: f.type, size: f.size }); blobs.set(el.name, f); } }
+      else if (el.type === "checkbox") { if (el.checked) fields[el.name] = true; }
+      else if (el.type === "radio") { if (el.checked) fields[el.name] = el.value; }
+      else if (el.value.trim()) fields[el.name] = el.value.trim();
+    }
+    const website = fields.website; delete fields.website;
+
+    try {
+      status.textContent = "Submitting…";
+      session = (await api({ action: "start", kind, fields, files, website })) as StartRes;
+      let i = 0;
+      for (const u of session.uploads) {
+        status.textContent = `Uploading documents (${++i} of ${session.uploads.length})…`;
+        const f = blobs.get(u.field)!;
+        const res = await fetch(u.signedUrl, { method: "PUT", headers: { "Content-Type": f.type }, body: f });
+        if (!res.ok) throw new Error("A document failed to upload. Please check your connection and submit again.");
+      }
+      status.textContent = "Finalising…";
+      const done = await api({ action: "confirm", id: session.id, token: session.token });
+
+      try { localStorage.removeItem(draftKey); } catch {}
+      buildSummary(done.ref);
+      document.getElementById("res-ref")!.textContent = done.ref;
+      if (done.fee_paise && done.payment_status !== "paid") {
+        document.getElementById("pay-amount")!.textContent = `₹${(done.fee_paise / 100).toLocaleString("en-IN")}`;
+        document.getElementById("pay-box")!.hidden = false;
+      } else if (done.payment_status === "paid") markPaid();
+      else document.getElementById("res-intro")!.textContent += " Any applicable fee will be communicated by the office.";
+      document.querySelector(".apply-shell")!.setAttribute("hidden", "");
+      const result = document.getElementById("app-result")!;
+      result.hidden = false;
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      btn.disabled = false;
+      status.textContent = (err as Error).message;
+      if ((err as { status?: number }).status === 422) status.textContent += " — please correct it and submit again.";
+    }
+  });
+</script>
+
+<style is:global>
+  @media print {
+    header, footer, .apply-shell, [data-print-hide] { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .print-area .card { background: #fff !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+    .print-area { padding: 0 !important; }
+    main > section:first-child { display: none !important; }
+  }
+</style>

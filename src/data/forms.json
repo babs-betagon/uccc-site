@@ -1,0 +1,250 @@
+{
+  "consent": {
+    "name": "data_consent",
+    "text": "I consent to the Utkal Cine Chamber of Commerce storing and processing the information and documents in this application, including any identity documents, solely to process this application and maintain Chamber records, as described in the Privacy Notice."
+  },
+  "forms": [
+    {
+      "kind": "uccc_title",
+      "slug": "title-registration",
+      "eyebrow": "U.C.C.C. · Title Registration",
+      "title": "Application for Title Registration",
+      "summary": "Register one or more titles for your forthcoming picture with the Chamber. Open to U.C.C.C. members.",
+      "addressedTo": "The Secretary, Utkal Cine Chamber of Commerce, Cuttack",
+      "notes": [
+        "Accepting this application and fee does not guarantee that the title will be allotted.",
+        "Titles allotted are valid up to 31 December of the current year and must be renewed with the prescribed fee before expiry.",
+        "Do not announce, publish or use the title until its grant is confirmed in writing."
+      ],
+      "identity": { "name": "signatory_name", "email": "email", "phone": "mobile" },
+      "sections": [
+        {
+          "title": "Applicant",
+          "fields": [
+            { "name": "concern_name", "label": "Name of the concern / banner", "type": "text", "required": true },
+            { "name": "membership_no", "label": "U.C.C.C. membership number", "type": "text", "required": true, "help": "Title registration is available to members of the Chamber." },
+            { "name": "signatory_name", "label": "Authorised signatory (full name)", "type": "text", "required": true },
+            { "name": "signatory_designation", "label": "Designation", "type": "select", "required": true, "options": ["Proprietor", "Partner", "Managing Director", "Director", "Authorised Representative"] },
+            { "name": "mobile", "label": "Mobile number", "type": "tel", "required": true },
+            { "name": "email", "label": "Email", "type": "email", "required": true },
+            { "name": "address", "label": "Address", "type": "textarea", "required": true, "rows": 3 }
+          ]
+        },
+        {
+          "title": "Title details",
+          "fields": [
+            { "name": "titles", "label": "Title(s) of the motion picture", "type": "textarea", "required": true, "rows": 3, "help": "One title per line, exactly as it should be registered." },
+            { "name": "content_type", "label": "Type of production", "type": "select", "required": true, "options": ["Feature film", "Non-feature film", "Telefilm", "Web series"] },
+            { "name": "language", "label": "Language of the picture", "type": "select", "required": true, "options": ["Odia", "Hindi", "English", "Bengali", "Telugu", "Tamil", "Sambalpuri", "Other"] },
+            { "name": "language_other", "label": "Specify language", "type": "text", "required": true, "showIf": { "field": "language", "equals": "Other" } },
+            { "name": "story_source", "label": "Story is", "type": "radio", "required": true, "options": ["An original story", "Based on a published novel or story"] },
+            { "name": "writer_name", "label": "Written by (story writer / novelist)", "type": "text", "required": true }
+          ]
+        },
+        {
+          "title": "Documents",
+          "description": "PDF, JPG or PNG, up to 5 MB each.",
+          "fields": [
+            { "name": "synopsis", "label": "Short synopsis of the subject / published novel or story", "type": "file", "required": true },
+            { "name": "writer_consent", "label": "Consent letter from the writer of the story to be filmed", "type": "file", "required": true }
+          ]
+        }
+      ],
+      "declarations": [
+        { "name": "decl_no_guarantee", "text": "I understand that acceptance of this application and fee does not guarantee allotment of the title(s) applied for." },
+        { "name": "decl_no_announce", "text": "I will not announce, publish or exploit the title(s) in any manner until the grant is confirmed in writing." },
+        { "name": "decl_validity", "text": "I understand that the title(s), if allotted, will be valid up to 31 December of the current year." },
+        { "name": "decl_lettering", "text": "I will use uniform lettering for all words of the title(s), if allotted." },
+        { "name": "decl_exclusive", "text": "I understand the title(s), if allotted, are for my exclusive use and I have no right to transfer them or allow anyone else to use them, except as permitted under the Bye-Laws." },
+        { "name": "decl_renewal", "text": "If I do not renew the title(s) with the prescribed fee before expiry, or communicate otherwise, the Chamber may presume I am no longer interested and allot them to another applicant." },
+        { "name": "decl_rules", "text": "I will strictly adhere to the rules, regulations and guidelines of the Title Registration Committee, as existing or amended, and its decisions will be binding on me." }
+      ]
+    },
+    {
+      "kind": "ofpa_title",
+      "slug": "odia-title-registration",
+      "eyebrow": "O.F.P.A. · Odia Film Title Registration",
+      "title": "Title Registration & Affidavit — Odia Films",
+      "summary": "For producers registering the title of an Odia feature or non-feature film with the Odisha Film Producers' Association.",
+      "addressedTo": "The President / Secretary, Odisha Film Producers' Association (a unit of U.C.C.C.), Talatelenga Bazar, Cuttack-9",
+      "notes": [
+        "This application is valid for fifteen (15) days.",
+        "The period of registration is one year and must be renewed thereafter.",
+        "Upload the notarised affidavit (on ₹10 stamp paper) and the undertaking letter (on your letterhead). Printable formats are linked below."
+      ],
+      "templates": [
+        { "href": "/apply/odia-title-registration/affidavit", "label": "Affidavit format (print, sign and notarise)" },
+        { "href": "/apply/odia-title-registration/undertaking", "label": "Undertaking letter format (print on letterhead)" }
+      ],
+      "identity": { "name": "applicant_name", "email": "email", "phone": "mobile" },
+      "sections": [
+        {
+          "title": "Applicant",
+          "fields": [
+            { "name": "applicant_name", "label": "Full name (Sri / Smt)", "type": "text", "required": true },
+            { "name": "relation_name", "label": "Son / wife / daughter of", "type": "text", "required": true },
+            { "name": "age", "label": "Age", "type": "number", "required": true, "min": 18, "max": 120 },
+            { "name": "designation", "label": "Designation in the firm", "type": "select", "required": true, "options": ["Proprietor", "Partner", "Managing Director"] },
+            { "name": "firm_name", "label": "Name of the firm (M/s)", "type": "text", "required": true },
+            { "name": "registered_office", "label": "Registered office address", "type": "textarea", "required": true, "rows": 3 },
+            { "name": "permanent_address", "label": "Permanent address", "type": "textarea", "required": true, "rows": 3 },
+            { "name": "mobile", "label": "Telephone / mobile", "type": "tel", "required": true },
+            { "name": "email", "label": "Email", "type": "email", "required": true }
+          ]
+        },
+        {
+          "title": "Film details",
+          "fields": [
+            { "name": "film_title", "label": "Title of the Odia film", "type": "text", "required": true },
+            { "name": "film_title_odia", "label": "Title in Odia script (optional)", "type": "text" },
+            { "name": "film_type", "label": "Type of film", "type": "radio", "required": true, "options": ["Feature film", "Non-feature film"] },
+            { "name": "story_writer", "label": "Story writer", "type": "text", "required": true }
+          ]
+        },
+        {
+          "title": "Documents required",
+          "description": "PDF, JPG or PNG, up to 5 MB each.",
+          "fields": [
+            { "name": "synopsis", "label": "Synopsis (in Odia)", "type": "file", "required": true },
+            { "name": "writer_consent", "label": "Consent of the story writer", "type": "file", "required": true },
+            { "name": "aadhaar", "label": "Copy of Aadhaar card", "type": "file", "required": true, "help": "Mask the first 8 digits if you prefer. Stored privately and seen only by the Chamber office." },
+            { "name": "affidavit", "label": "Notarised affidavit on ₹10 stamp paper", "type": "file", "required": true },
+            { "name": "undertaking", "label": "Undertaking letter on letterhead, signed with seal", "type": "file", "required": true },
+            { "name": "photo", "label": "Colour passport-size photograph", "type": "file", "required": true, "accept": "image" },
+            { "name": "budget", "label": "Tentative budget", "type": "file", "required": true }
+          ]
+        }
+      ],
+      "declarations": [
+        { "name": "und_distribution", "text": "I undertake to keep the distribution rights of this picture under my own concern, or give them only to an existing distributor member of the Association, and not assign them to any non-member." },
+        { "name": "und_certification", "text": "I undertake the work of film certification (censor) of this film and of its posters." },
+        { "name": "und_violation", "text": "I understand that violating these terms and conditions will result in cancellation of my claim for registration, and my membership will be treated as invalid." },
+        { "name": "aff_truth", "text": "I affirm that I have filled in the application with truth and to the best of my knowledge." },
+        { "name": "aff_digital", "text": "I affirm that I am going to produce the film in digital format." },
+        { "name": "aff_period", "text": "I understand that the period of registration is one year and must be renewed thereafter." },
+        { "name": "aff_censor", "text": "I will produce the lab / censor certificate before release of the film." },
+        { "name": "aff_rules", "text": "I shall abide by the rules of the Odisha Film Producers' Association, a unit of the Utkal Cine Chamber of Commerce." },
+        { "name": "aff_exclusive", "text": "I shall not be a member of any other association of the same nature, failing which my membership will be automatically terminated." }
+      ]
+    },
+    {
+      "kind": "ofpa_membership",
+      "slug": "producer-membership",
+      "eyebrow": "O.F.P.A. · Producer Membership",
+      "title": "Application Form for Membership — Producers",
+      "summary": "For producers applying to become members of the Odisha Film Producers' Association, a unit of the Utkal Cine Chamber of Commerce.",
+      "addressedTo": "The Secretary, Odisha Film Producers' Association (a unit of U.C.C.C.), Cuttack",
+      "notes": [
+        "Membership is valid for one year, January to December, and is renewed annually.",
+        "Your application must be proposed and seconded by existing members.",
+        "Admission is decided by the Executive Committee at its meeting."
+      ],
+      "identity": { "name": "authorised_person", "email": "email", "phone": "mobile" },
+      "sections": [
+        {
+          "title": "Particulars of the concern",
+          "fields": [
+            { "name": "concern_name", "label": "Name of the concern", "type": "text", "required": true },
+            { "name": "constitution", "label": "Constitution", "type": "select", "required": true, "options": ["Proprietorship", "Partnership firm", "LLP", "Private / public limited company", "Other"] },
+            { "name": "membership_type", "label": "Membership applied for", "type": "select", "required": true, "options": ["Full Fledged Member", "Provisional Member", "Corporate Member"], "help": "Full Fledged: established producers with released or registered works. Provisional: emerging producers. Corporate: production companies and OTT platforms." },
+            { "name": "proprietors", "label": "Name(s) of proprietor / partners", "type": "textarea", "required": true, "rows": 2 },
+            { "name": "directors", "label": "Name(s) of the Managing Director and Directors", "type": "textarea", "rows": 2, "showIf": { "field": "constitution", "in": ["LLP", "Private / public limited company"] } },
+            { "name": "authorised_person", "label": "Person authorised to represent the concern", "type": "text", "required": true },
+            { "name": "authorised_designation", "label": "Their designation", "type": "text", "required": true }
+          ]
+        },
+        {
+          "title": "Contact",
+          "fields": [
+            { "name": "permanent_address", "label": "Permanent address", "type": "textarea", "required": true, "rows": 3 },
+            { "name": "permanent_phone", "label": "Phone (permanent address)", "type": "tel" },
+            { "name": "present_address", "label": "Present address", "type": "textarea", "required": true, "rows": 3 },
+            { "name": "pincode", "label": "Pincode", "type": "text", "required": true, "pattern": "[0-9]{6}" },
+            { "name": "mobile", "label": "Mobile number", "type": "tel", "required": true },
+            { "name": "email", "label": "Email", "type": "email", "required": true },
+            { "name": "has_branch", "label": "Does the concern have any branch office(s)?", "type": "radio", "required": true, "options": ["No", "Yes"] },
+            { "name": "branch_addresses", "label": "Branch office address(es) with phone", "type": "textarea", "required": true, "rows": 3, "showIf": { "field": "has_branch", "equals": "Yes" } }
+          ]
+        },
+        {
+          "title": "Work & sponsors",
+          "fields": [
+            { "name": "titles_in_production", "label": "Title(s) of pictures under production", "type": "textarea", "rows": 3, "help": "Include any title already registered with the Chamber." },
+            { "name": "proposer_name", "label": "Proposed by (member name)", "type": "text", "required": true },
+            { "name": "proposer_concern", "label": "Proposer's concern & membership no.", "type": "text", "required": true },
+            { "name": "seconder_name", "label": "Seconded by (member name)", "type": "text", "required": true },
+            { "name": "seconder_concern", "label": "Seconder's concern & membership no.", "type": "text", "required": true }
+          ]
+        },
+        {
+          "title": "Documents",
+          "description": "PDF, JPG or PNG, up to 5 MB each.",
+          "fields": [
+            { "name": "constitution_doc", "label": "Deed of Partnership, or Memorandum & Articles of Association", "type": "file", "required": true, "showIf": { "field": "constitution", "in": ["Partnership firm", "LLP", "Private / public limited company"] } },
+            { "name": "board_resolution", "label": "Certified copy of the Board resolution authorising this application", "type": "file", "required": true, "showIf": { "field": "constitution", "in": ["LLP", "Private / public limited company"] } },
+            { "name": "id_proof", "label": "Photo ID of the authorised person", "type": "file", "required": true },
+            { "name": "photo", "label": "Passport-size photograph of the authorised person", "type": "file", "accept": "image" }
+          ]
+        }
+      ],
+      "declarations": [
+        { "name": "decl_rules", "text": "I declare that I have read and understood the rules and regulations of the Odisha Film Producers' Association and the Bye-Laws of the Utkal Cine Chamber of Commerce." },
+        { "name": "decl_binding", "text": "I undertake that the provisions of these rules and Bye-Laws, as existing and as amended from time to time, shall be binding on me." },
+        { "name": "decl_validity", "text": "I understand that membership is valid for one year (January to December) and must be renewed annually." }
+      ]
+    },
+    {
+      "kind": "ofds_membership",
+      "slug": "distributor-membership",
+      "eyebrow": "O.F.D.S. · Distributor Membership",
+      "title": "Application Form for Grant of Membership — Distributors",
+      "summary": "For film distributors in Odisha applying for membership of the Odisha Film Distributors' Syndicate.",
+      "addressedTo": "The Secretary, Odisha Film Distributors' Syndicate (a unit of U.C.C.C.), Cuttack",
+      "notes": [
+        "Membership is for distributors holding rights to new all-India Hindi/English releases or pan-world Odia feature film releases. Dubbed, English-only and repeat-run films do not qualify.",
+        "Every applicant needs a proposer and a seconder who are existing members.",
+        "Annual subscription is ₹500, due by the last day of February. A Sister Concern is recognised on payment of ₹1,000. The admission fee is set by the Executive Committee."
+      ],
+      "identity": { "name": "applicant_name", "email": "email", "phone": "mobile" },
+      "sections": [
+        {
+          "title": "Applicant",
+          "fields": [
+            { "name": "firm_name", "label": "Name of the firm", "type": "text", "required": true },
+            { "name": "applicant_name", "label": "Name of the applicant (proprietor / partner)", "type": "text", "required": true },
+            { "name": "applicant_role", "label": "Applicant is", "type": "radio", "required": true, "options": ["Proprietor", "Partner"] },
+            { "name": "office_address", "label": "Office address", "type": "textarea", "required": true, "rows": 3 },
+            { "name": "mobile", "label": "Mobile number", "type": "tel", "required": true },
+            { "name": "email", "label": "Email", "type": "email", "required": true }
+          ]
+        },
+        {
+          "title": "Membership",
+          "fields": [
+            { "name": "membership_kind", "label": "Kind of membership", "type": "select", "required": true, "options": ["Regular Member", "Provisional Member", "Sister Concern of an existing member"] },
+            { "name": "parent_member", "label": "Existing member firm (for Sister Concern)", "type": "text", "required": true, "showIf": { "field": "membership_kind", "equals": "Sister Concern of an existing member" } },
+            { "name": "picture_rights", "label": "Picture rights acquired (details)", "type": "textarea", "required": true, "rows": 4, "help": "Title, language, producer, territory and period of the rights." },
+            { "name": "proposer", "label": "Proposer (member name & firm)", "type": "text", "required": true },
+            { "name": "seconder", "label": "Seconder (member name & firm)", "type": "text", "required": true }
+          ]
+        },
+        {
+          "title": "Documents",
+          "description": "PDF, JPG or PNG, up to 5 MB each.",
+          "fields": [
+            { "name": "rights_agreement", "label": "Copy of the distribution rights agreement", "type": "file", "required": true },
+            { "name": "id_proof", "label": "Photo ID of the applicant", "type": "file", "required": true },
+            { "name": "firm_proof", "label": "Firm registration / partnership deed (if any)", "type": "file" }
+          ]
+        }
+      ],
+      "declarations": [
+        { "name": "decl_byelaw", "text": "I apply for grant of membership under the Syndicate's Bye-Law and agree to deposit the usual membership fees as demanded, excluding the amount paid for any sister concern." },
+        { "name": "decl_conditions", "text": "I agree to abide by all the conditions of the Bye-Law." },
+        { "name": "decl_termination", "text": "If I fail to obey the rules and regulations of the Bye-Law, the Syndicate may terminate my membership immediately." },
+        { "name": "decl_revocation", "text": "I understand membership may be revoked at any time without reason being assigned, with no compensation payable by O.F.D.S. for any resulting loss." },
+        { "name": "decl_bulletin", "text": "I will follow the weekly bulletin, supplied free of cost, before dealing in any business." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Edge Function settings for the UCCC online applications backend.
+[functions.applications]
+verify_jwt = false   # public website endpoint; access is controlled inside the function (per-application token)
+
+[functions.razorpay-webhook]
+verify_jwt = false   # called by Razorpay; authenticated by the X-Razorpay-Signature HMAC

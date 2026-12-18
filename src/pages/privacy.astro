@@ -1,0 +1,25 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { site } from "@/data/site";
+---
+<Base title="Privacy Notice" description="How the Utkal Cine Chamber of Commerce handles personal data submitted through uccc.in.">
+  <PageHeader eyebrow="Privacy" title="Privacy Notice" description="How the Chamber handles the information and documents you submit through this website." />
+  <section class="prose-cine mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
+    <h2>Who we are</h2>
+    <p>{site.name}, a non-profit society registered under the Societies Registration Act, 1860, with its office at {site.contact.address.replace("\n", ", ")}. The Chamber is responsible for the personal data described here.</p>
+    <h2>What we collect</h2>
+    <p>When you apply online for title registration or membership, we collect the details you enter in the form: names, addresses, phone numbers, email, firm details, film and title details, and the names of your proposer and seconder. We also collect the documents you upload, which may include a copy of an identity document such as your Aadhaar card, affidavits, letters, photographs and budgets. If you pay online, Razorpay processes your payment. We receive only the payment reference and its status, never your card or bank details.</p>
+    <h2>Why we use it</h2>
+    <p>Only to process your application, to keep the Chamber's registers of members and registered titles, to contact you about your application, and to meet our obligations under the Bye-Laws and the law. We do not sell your data or use it for advertising.</p>
+    <h2>Who can see it</h2>
+    <p>Only authorised Chamber office staff and office bearers dealing with your application. Your documents are kept in private, encrypted storage and are never publicly accessible. Our technical service providers, Supabase for hosting and Razorpay for payments, process data on our behalf under their own security obligations.</p>
+    <h2>Identity documents</h2>
+    <p>Upload an Aadhaar copy only where the form asks for it. You may mask the first eight digits. We use it only to verify your identity for the application.</p>
+    <h2>How long we keep it</h2>
+    <p>For as long as your membership or title registration remains active, and afterwards for as long as the Chamber's records and the law require.</p>
+    <h2>Your rights</h2>
+    <p>Under the Digital Personal Data Protection Act, 2023, you may ask to see, correct or erase your personal data, or withdraw your consent. Withdrawing consent may mean we cannot continue processing your application. Contact the Chamber office to make a request{site.contact.email && <> at <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></>}.</p>
+    <p class="text-xs">Last updated: December 2026.</p>
+  </section>
+</Base>

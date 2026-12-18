@@ -51,4 +51,14 @@ export const site = {
 
   /** Link to the online / downloadable membership application form, once ready. */
   applicationFormUrl: "",
+
+  /**
+   * Online applications backend (Supabase project "uccc-site", Mumbai).
+   * Both values are public by design: the endpoint validates everything server-side,
+   * and the publishable key grants no direct access to data (RLS, no policies).
+   */
+  applications: {
+    endpoint: "https://zivsvyezesizeoolbpju.supabase.co/functions/v1/applications",
+    publishableKey: "sb_publishable_7rzJCefKCuyEWzb74qv0mg_-DTG-MKH",
+  },
 };

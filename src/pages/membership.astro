@@ -7,14 +7,14 @@ import { getMembershipCategories } from "@/lib/content";
 const tiers = await getMembershipCategories("uccc");
 
 const paths = [
-  { who: "Producers", how: "Join U.C.C.C. as a Member or Provisional Member through the Producers' Section.", href: "/ofpa", cta: "O.F.P.A. membership" },
-  { who: "Distributors", how: "Join U.C.C.C. through the Distributors' Syndicate, with a proposer and seconder.", href: "/ofds", cta: "O.F.D.S. membership" },
+  { who: "Producers", how: "Join U.C.C.C. as a Member or Provisional Member through the Producers' Section.", href: "/apply/producer-membership", cta: "Apply online" },
+  { who: "Distributors", how: "Join U.C.C.C. through the Distributors' Syndicate, with a proposer and seconder.", href: "/apply/distributor-membership", cta: "Apply online" },
   { who: "Directors, artists, technicians & crafts", how: "You're represented through your craft's affiliated association, such as the directors', artists', technicians' or cinematographers' association.", href: "/federation", cta: "See the 19 associations" },
   { who: "Theatre owners & exhibitors", how: "Exhibitors have their own registered associate body, affiliated to U.C.C.C.", href: "/federation", cta: "About the Sections" },
 ];
 const steps = [
-  ["Get the application form", "Collect the prescribed membership form from the Chamber office. A form fee applies."],
-  ["Submit to the Secretary", "Submit the completed form, with supporting documents, to the Secretary of U.C.C.C."],
+  ["Apply online", "Fill in the producer or distributor application on this website and upload your documents."],
+  ["Proposer & seconder", "Name two existing members who propose and second your application."],
   ["Section review", "The Secretary reviews your application with the Producers' or Distributors' Section."],
   ["Executive Committee approval", "The Executive Committee decides on admission. On approval, pay the admission fee and annual subscription."],
 ];
@@ -87,8 +87,9 @@ const rules = [
         ))}
       </ol>
       <div class="mt-10 flex flex-wrap gap-3">
-        {site.applicationFormUrl && <a href={site.applicationFormUrl} class="btn btn-gold">Download the application form</a>}
-        <a href="/services/title-registration" class="btn btn-ghost">Register a title first</a>
+        <a href="/apply/producer-membership" class="btn btn-gold">Apply as a Producer</a>
+        <a href="/apply/distributor-membership" class="btn btn-gold">Apply as a Distributor</a>
+        <a href="/apply/title-registration" class="btn btn-ghost">Register a title</a>
         <a href="/contact" class="btn btn-ghost">Contact the office</a>
       </div>
       {(site.formEndpoint || site.contact.email) && (

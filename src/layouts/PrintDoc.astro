@@ -1,0 +1,28 @@
+---
+import Base from "@/layouts/Base.astro";
+interface Props { title: string; description: string; back: string }
+const { title, description, back } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="mx-auto max-w-4xl px-5 pt-32 pb-20 md:px-8 print:p-0">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">
+      <a href={back} class="eyebrow !text-muted hover:!text-gold">← Back to the application</a>
+      <button type="button" onclick="window.print()" class="btn btn-gold">Print this format</button>
+    </div>
+    <article class="paper bg-white px-8 py-12 font-serif text-[15px] leading-[1.9] text-black shadow-2xl md:px-16 print:p-0 print:shadow-none">
+      <slot />
+    </article>
+    <p class="mt-6 text-sm text-muted print:hidden">{description}</p>
+  </section>
+</Base>
+<style is:global>
+  .paper .blank { display: inline-block; min-width: 14rem; border-bottom: 1px solid #000; }
+  .paper .blank.sm { min-width: 5rem; }
+  .paper .blank.lg { min-width: 24rem; }
+  .paper h1 { font-family: Georgia, serif; font-weight: 700; text-align: center; letter-spacing: 0.3em; text-decoration: underline; }
+  @media print {
+    @page { size: A4; margin: 22mm 20mm; }
+    header, footer { display: none !important; }
+    body { background: #fff !important; }
+  }
+</style>

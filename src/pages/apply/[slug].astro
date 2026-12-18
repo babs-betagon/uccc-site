@@ -1,0 +1,19 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import ApplicationForm from "@/components/ApplicationForm.astro";
+import forms from "@/data/forms.json";
+
+export function getStaticPaths() {
+  return forms.forms.map((form) => ({ params: { slug: form.slug }, props: { form } }));
+}
+const { form } = Astro.props;
+---
+<Base title={form.title} description={form.summary}>
+  <PageHeader eyebrow={form.eyebrow} title={form.title} description={form.summary}>
+    <p class="mt-6 text-xs text-muted"><a href="/apply" class="text-gold hover:underline">← All online applications</a> · Takes about 10 minutes. Keep your documents ready as PDF or photos.</p>
+  </PageHeader>
+  <section class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+    <ApplicationForm kind={form.kind} />
+  </section>
+</Base>

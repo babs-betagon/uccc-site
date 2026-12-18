@@ -166,7 +166,8 @@ async function start(body: Record<string, unknown>) {
   const id = crypto.randomUUID();
   const stored = files.map((f) => ({
     field: f.field, name: String(f.name).slice(0, 200), type: f.type, size: f.size,
-    path: `${new Date().getFullYear()}/${ref}/${f.field}.${EXT[f.type]}`,
+    // The id suffix keeps paths unique even if the reference sequence is ever reset.
+    path: `${new Date().getFullYear()}/${ref}-${id.slice(0, 8)}/${f.field}.${EXT[f.type]}`,
   }));
 
   const { error } = await db.from("applications").insert({

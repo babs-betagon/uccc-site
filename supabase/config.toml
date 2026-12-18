@@ -1,4 +1,8 @@
-# Edge Function settings for the UCCC online applications backend.
+# Supabase backend for uccc.in online applications.
+# Project: "uccc-site" (ref zivsvyezesizeoolbpju), region ap-south-1 (Mumbai),
+# organisation "The Startup Launch Studio". Everything deployed there lives in this folder.
+project_id = "zivsvyezesizeoolbpju"
+
 [functions.applications]
 verify_jwt = false   # public website endpoint; access is controlled inside the function (per-application token)
 
